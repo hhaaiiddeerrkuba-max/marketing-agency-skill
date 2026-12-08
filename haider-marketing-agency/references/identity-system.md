@@ -78,6 +78,14 @@ tone words · signature line · hashtags (max N) · allowed facts · never inven
 ```
 `assets-index.md`: a table `name · role (logo/font/image/reference) · Drive file id · date`.
 
+## 2b. Projects (any time, not one-time)
+Setup happens once; projects are used whenever the user wants. `identity-card.md` holds one block per project under `## Projects`, each with its own name and full card (fonts, colours, style, motion, pointers, tone, facts, logo). The user can say, in their own words, at any time:
+- **«مشروع جديد»** → open the identity page again (section 0) or run a short interview; the pasted card becomes a new project. If its `name:` already exists, ask: update that project or save as a new one.
+- **«غيّر اسم مشروع X إلى Y»** → change only the name. Everything else in the project stays exactly as saved, and any place that names it (the Drive folder file, the assets index) is updated to the new name. Show the result in one line.
+- **«اشتغل على مشروع X»** / «مشاريعي» → list the saved projects and switch. The chosen project is used for every output in that conversation and never mixed with another.
+- **Delete a project** → only after a clear yes; show what will be removed.
+Two projects may share fonts or pointers (assets are stored once and referenced by name). Never rename or delete without the user asking.
+
 ## 3. Edit mode (menu 32)
 Show the card as a short summary (colours as hex, fonts, style codes, assets). Ask what to change; apply only that; get a yes; read the saved card; write the changed fields back; bump `version`. Offer to save any newly approved style element as part of the card; save a rejected one under `rejected:` so it is never used again.
 

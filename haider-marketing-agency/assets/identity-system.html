@@ -216,7 +216,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--c
 <nav id="nv"></nav>
 
 <section id="s-base"><h2><i></i>الأساس: الاسم والنوع</h2>
-<p class="hint">اسم هالهوية (فيديو، صورة، أو حملة)، حتى تعرفها بعدين.</p>
+<p class="hint">اسم المشروع (مثلاً اسم صفحتك أو حملة). تقدر تغيره بأي وقت من قائمة الهويات المحفوظة تحت، وتسوي مشاريع كثيرة.</p>
 <input type="text" id="nm" placeholder="مثال: هوية ريلز الشركة">
 <div class="hint" style="margin-bottom:6px">الصفحة</div><div class="row" id="pg"></div>
 <div class="hint" style="margin:12px 0 6px">نوع الشغل</div><div class="row" id="ty"></div></section>
@@ -546,7 +546,7 @@ $("nm").oninput=e=>{S.nm=e.target.value;upd()};
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(card());toast("اننسخت البطاقة")}catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("حدد البطاقة وانسخها يدوي")}};
 $("ea").onclick=()=>{const l=$("el").value.trim(),m=$("ei").value.trim();if(!l||!m){toast("اكتب الاسم واسم الملف أو رابطه");return}S.ex.push([l,m]);$("el").value="";$("ei").value="";render()};
 function store(){try{return JSON.parse(localStorage.getItem("hid")||"[]")}catch(e){return[]}}
-function list(){const el=$("sv");el.innerHTML="";const a=store();if(!a.length){el.innerHTML='<div class="hint">ما اكو هويات محفوظة بعد.</div>';return}a.forEach((s,i)=>{const d=document.createElement("div");d.className="sv";d.innerHTML=`<span>${s.nm||"بدون اسم"}</span><span><button>فتح</button> <button style="background:#ff5e7a">حذف</button></span>`;const [o,x]=d.querySelectorAll("button");o.onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(s)));fix();$("nm").value=S.nm;render();toast("انفتحت")};x.onclick=()=>{a.splice(i,1);try{localStorage.setItem("hid",JSON.stringify(a))}catch(e){}list()};el.appendChild(d)})}
+function list(){const el=$("sv");el.innerHTML="";const a=store();if(!a.length){el.innerHTML='<div class="hint">ما اكو هويات محفوظة بعد.</div>';return}a.forEach((s,i)=>{const d=document.createElement("div");d.className="sv";d.innerHTML=`<input type="text" class="rn" value="${(s.nm||"").replace(/"/g,"&quot;")}" placeholder="اسم المشروع" style="flex:1;min-width:0"><span><button>فتح</button> <button style="background:#ff5e7a">حذف</button></span>`;d.querySelector(".rn").onchange=e=>{a[i].nm=e.target.value.trim();try{localStorage.setItem("hid",JSON.stringify(a))}catch(x){}toast("تغيّر الاسم")};const [o,x]=d.querySelectorAll("button");o.onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(s)));fix();$("nm").value=S.nm;render();toast("انفتحت")};x.onclick=()=>{a.splice(i,1);try{localStorage.setItem("hid",JSON.stringify(a))}catch(e){}list()};el.appendChild(d)})}
 $("sa").onclick=()=>{const a=store();a.unshift(JSON.parse(JSON.stringify(S)));try{localStorage.setItem("hid",JSON.stringify(a.slice(0,20)));toast("انحفظت")}catch(e){toast("ما كدرت أحفظ هنا، انسخ البطاقة")}list()};
 $("rl").oninput=e=>{S.rl=e.target.value.trim();upd()};
 $("rn").oninput=e=>{S.rn=e.target.value;upd()};

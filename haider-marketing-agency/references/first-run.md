@@ -12,7 +12,7 @@ If the user's message (or an attached text/.md/.txt file) contains a block start
    - **Yes:** search Drive for a folder whose title contains `Marketing Agency Studio`. Found → read `identity-card.md` and `assets-index.md` from it (read/download the file content). Use them. Not found → go to section 2.
    - **No:** run SearchMcpRegistry with keywords like ["google drive", "files"], then SuggestConnectors so the user sees the one-click option; say in one line why («حتى تنحفظ هويتك مرة وحدة وتنقرا تلقائياً»). If the user declines or it is not possible, use **local mode** (section 5).
 2. If the Projects tool is available and the conversation is inside a claude.ai Project, also look for a doc `marketing-agency/identity-card.md` there (secondary copy). Prefer Drive when both exist.
-3. A saved card is read silently. Never repeat the interview for what is saved. If the card is missing a field a recipe needs, ask only for that field and offer to add it.
+3. If the saved card holds several projects, follow SKILL.md section C («Projects»): take the one named, or ask which. A saved card is read silently. Never repeat the interview for what is saved. If the card is missing a field a recipe needs, ask only for that field and offer to add it.
 
 ## 2. First run (once)
 Do the steps in order. Keep each message short, in the user's dialect.

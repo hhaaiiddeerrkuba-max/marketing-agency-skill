@@ -63,15 +63,15 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 31 فيديو 3D: مجسمات + كاميرا تغطس وتلف
 
 ⚙️ هويتي
-32 اعرض هويتي البصرية أو عدّلها (ألوان، خطوط، ستايل، صور)
+32 مشاريعي وهويتي: اعرضها، مشروع جديد، غيّر اسم مشروع، عدّل ألوان وخطوط وستايل
 
  0 اكتب شنو تريد بكلامك، وأني أختار الأنسب وأقلّك قبل ما أبدي
 ```
-0 / free text: read the words, map them to the best number(s), say «راح أسوّي رقم X» in one line and wait for OK. **32** opens `references/identity-system.md` («Edit mode»); a user who wants to change the look visually gets the identity page again (`identity-system.md` section 0) and pastes the new card.
+0 / free text: read the words, map them to the best number(s), say «راح أسوّي رقم X» in one line and wait for OK. **32** opens `references/identity-system.md` («Projects» and «Edit mode»); a user who wants to change the look visually gets the identity page again (`identity-system.md` section 0) and pastes the new card.
 
 ## C. Fixed rules (all numbers)
 - **The identity card is the law.** Colours, fonts, background style, mood, motion style, guide element, allowed facts, forbidden things and signature lines come from the user's saved card (`references/identity-system.md`). A reference or request never changes the saved identity unless the user clearly says yes; then offer to update the card (write it only after the yes).
-- **Several profiles.** If the card has more than one profile (e.g. a brand page and a personal page), never mix them; confirm which one when unclear.
+- **Projects (used any time, not one-time).** The one-time part is only the setup. After that the user can use the skill for any project, at any moment: each project is a saved identity with its own name. If more than one project is saved, take the one named in the user's message, or ask which one (one short question, saved projects as options plus «مشروع جديد»), keep it for the rest of the conversation, and never mix projects. The user can add a project, rename it, switch, edit or delete it at any time (`references/identity-system.md`, «Projects»).
 - **Fonts only from the identity.** Use the fonts in the card (the user's Drive Fonts folder, or the free fallbacks in `assets/fonts/`: Tajawal, Cairo, IBM Plex Sans Arabic). Never DejaVu or any system/default font; check frames for fallback glyphs. Download Drive fonts with the Drive download tool (it saves to disk; never read font bytes into the chat).
 - **Truth.** Never invent numbers, prices, results, reviews, quotes or facts; never change the user's words or meaning. Only facts listed under «allowed facts» in the card; unknown = leave out or ask once.
 - **The user's footage and face are kept**; never replaced by generated scenes or AI faces without approval. A logo is used only from the user's original file, never redrawn. Characters only from the user's uploaded files.
