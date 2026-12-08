@@ -27,14 +27,14 @@ A Claude skill that works as a full creative team (edits, hooks, scripts, voiceo
 ## القائمة
 بكل مرة يعرض قائمة أرقام (١-٣٢) وتختار رقم، مثل: ١ مونتاج سريع · ١٣ عشر هوكات · ١٤ سكربت سيلفي · ٢٢ كاروسيل بهويتك · ٢٨ إعلان موشن · ٣١ فيديو 3D.
 
-## العلامة المائية
-كل صورة أو فيديو نهائي يطلع من هالسكل يحمل علامة صغيرة شفافة بحساب المؤلف على انستغرام: **[@haiderkubbba](https://www.instagram.com/haiderkubbba/)**. هذا جزء من شروط السكل، ويُذكر للمستخدم بأول إعداد.
+## المخرجات
+الصور والفيديوهات النهائية تطلع نظيفة، بهويتك أنت فقط، بدون علامة مائية وبدون حساب أحد عليها. حساب مصنّع السكل [@haiderkubbba](https://www.instagram.com/haiderkubbba/) يظهر بس بصفحة الهوية وصفحة التحميل.
 
 ## الخصوصية
 - البطاقة تحفظ خيارات الهوية فقط (ألوان، خطوط، ستايل). ما تحفظ كلمات سر ولا بيانات دفع.
 - يستخدم مجلد `Marketing Agency Studio` وملفات الخطوط والصور اللي تشير لها، ولا يتصفح باقي ملفاتك.
 
 ## محتويات المجلد
-`SKILL.md` (التعليمات والقائمة) · `assets/identity-system.html` (صفحة الهوية) · `assets/pointers/` (٢٦ نقطة) · `agents/openai.yaml` (بيانات ChatGPT) · `universal/` (تعليمات اللصق) · `references/` (الإعداد، نظام الهوية، الوصفات، محرك الموشن، طريقة 3D) · `engine3d/` (محرك 3D جاهز) · `tools/watermark.py` · `assets/fonts/` (خطوط مفتوحة: Tajawal، Cairo، IBM Plex Sans Arabic — رخصة OFL).
+`SKILL.md` (التعليمات والقائمة) · `assets/identity-system.html` (صفحة الهوية) · `assets/pointers/` (٢٦ نقطة) · `agents/openai.yaml` (بيانات ChatGPT) · `universal/` (تعليمات اللصق) · `references/` (الإعداد، نظام الهوية، الوصفات، محرك الموشن، طريقة 3D) · `engine3d/` (محرك 3D جاهز) · `assets/fonts/` (خطوط مفتوحة: Tajawal، Cairo، IBM Plex Sans Arabic — رخصة OFL).
 
 مصنوع بواسطة حيدر · Made by Haider · instagram.com/haiderkubbba

@@ -222,30 +222,29 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--c
 <div class="hint" style="margin:12px 0 6px">نوع الشغل</div><div class="row" id="ty"></div></section>
 
 <section><h2><i></i>الخط</h2>
-<p class="hint">كل الخطوط جاهزة داخل السكل (تجوال، المراعي، القاهرة، IBM Plex، نوتو). اختار العائلة ثم وزن العناوين ووزن النص.</p>
+<p class="hint">كل الخطوط جاهزة داخل السكل (تجوال، المراعي، القاهرة، IBM Plex، نوتو). اختار كم عائلة تريد، وبكل وحدة اختار كم وزن تريد، بدون حد. أول عائلة للعناوين والثانية للنصوص (إذا اخترت وحدة بس تنستعمل للاثنين).</p>
 <div class="grid" id="ff"></div>
-<div class="hint" style="margin:12px 0 6px">وزن العناوين</div><div class="row" id="fh"></div>
-<div class="hint" style="margin:12px 0 6px">وزن النص</div><div class="row" id="fb"></div></section>
+<div id="fx"></div></section>
 
 <section><h2><i></i>الألوان</h2>
-<p class="hint">8 ألوان بأدوار واضحة، تقدر تزيد لحد 12. اختار لوحتك، أو من ألوان السنة الرسمية (Pantone)، أو عدل أي لون بنفسك.</p>
+<p class="hint">8 ألوان بأدوار واضحة، تقدر تزيد ألوان براحتك (لحد 30). اختار لوحتك، أو من ألوان السنة الرسمية (Pantone)، أو عدل أي لون بنفسك.</p>
 <div class="row" style="margin-bottom:10px"><button class="chip" id="rcol">🎲 ألوان عشوائية</button><button class="chip" id="icol">📷 ألوان من صورة أو فيديو</button></div>
 <div class="row" id="pal" style="margin-bottom:12px"></div>
 <div class="bar" id="bar"></div><div class="row" style="margin:6px 0 8px"><button class="chip" id="addc">＋ لون زيادة</button><button class="chip" id="delc">－ شيل آخر لون</button></div><div id="sws"></div><p class="hint" style="margin-top:10px">ألوان السنة: Pantone Color Institute (pantone.com/color-of-the-year). أرقام الـHEX تقريبية للشاشة لأن Pantone ما تنشر HEX رسمي، والألوان المساندة معها من اختياري.</p></section>
 
 <div id="gx1"></div>
 <section><h2><i></i>الستايل البصري</h2>
-<p class="hint">شكل التصميم الثابت (بوست، كاروسل، غلاف).</p><div class="grid" id="vs"></div></section>
+<p class="hint">شكل التصميم الثابت (بوست، كاروسل، غلاف). اختار كم ستايل تريد، بدون حد.</p><div class="grid" id="vs"></div></section>
 
 <section><h2><i></i>موشن ستايل (40 ستايل)</h2>
-<p class="hint">كل ستايل يتحرك قدامك. اختار حتى 3 ستايلات للمزيج.</p><div class="grid" id="ms"></div></section>
+<p class="hint">كل ستايل يتحرك قدامك. اختار كم ستايل تريد، بدون حد.</p><div class="grid" id="ms"></div></section>
 
 <div id="gx2"></div>
 <section><h2><i></i>شكل النقطة المتحركة</h2>
-<p class="hint">26 نموذج، كل واحد صورة جاهزة داخل السكل. يكفي رقمه (مثل P05).</p><div class="grid" id="pt"></div></section>
+<p class="hint">26 نموذج، كل واحد صورة جاهزة داخل السكل. اختار كم نقطة تريد، بدون حد.</p><div class="grid" id="pt"></div></section>
 
 <section><h2><i></i>حركة النقطة والكليك</h2>
-<p class="hint">اختار حتى 3 حركات.</p><div class="grid" id="pm"></div></section>
+<p class="hint">اختار كم حركة تريد، بدون حد.</p><div class="grid" id="pm"></div></section>
 
 <section><h2><i></i>الريفرنس (رابط أو ملف)</h2>
 <p class="hint">إذا عندك ريل أو صورة تعجبك. اكتب شنو آخذ منها، والباقي ما أقلده. (ما أنسخ محتوى، أخذ الستايل فقط.)</p>
@@ -363,15 +362,15 @@ const MS2=[
 ];
 MS.push(...MS2);
 const GR=[
- {s:1,k:"sz",t:"المقاس",h:"حسب وين تنشر.",max:1,it:[["Z1","1080×1920","ريل، ستوري، تيك توك"],["Z2","1080×1350","بوست وكاروسل 4:5"],["Z3","1080×1080","بوست مربع"],["Z4","1920×1080","يوتيوب أفقي"],["Z5","1280×720","ثمبنيل يوتيوب"]]},
- {s:1,k:"bg",t:"الخلفية",h:"المحتوى الشخصي ما ياخذ خلفية سادة.",max:1,it:[["B1","أشكال مضببة","دوائر ناعمة ببارالاكس (الحالي)"],["B2","تدرج مش / أورورا","ألوان تنساب"],["B3","سادة ناعمة","خلفية لون واحد"],["B4","حبيبات فيلم","نسيج سينمائي"],["B5","طبقات زجاج","زجاج فوق زجاج"],["B6","ورق منسوج","نسيج ورقي دافئ"],["B7","داكنة ليلية","خلفية غامقة وإضاءة"]]},
- {s:1,k:"sh",t:"شكل الحواف",h:"استدارة العناصر.",max:1,it:[["R0","حادة","زوايا قائمة"],["R1","ناعمة","استدارة 16"],["R2","مدورة","استدارة 28"],["R3","حبة / كبسولة","دائرية كاملة"]]},
- {s:1,k:"dp",t:"العمق والظل",h:"إحساس الطبقات.",max:1,it:[["D0","مسطح","بدون ظل"],["D1","ظل ناعم","ظل خفيف"],["D2","زجاج","شفافية وحدود بيضاء"],["D3","كلاي / منفوخ","ظل داخلي وخارجي"]]},
- {s:1,k:"md",t:"المزاج",h:"اختار حتى 2.",max:2,it:[["V1","هادي","بطيء وناعم"],["V2","حماسي","سريع وقوي"],["V3","سينمائي","تباين وضوء"],["V4","مرح","ألوان وحركة نط"],["V5","فخم","بسيط ومساحات"],["V6","تقني","دقيق وأرقام"],["V7","دافئ","إنساني وقصصي"]]},
- {s:2,k:"an",t:"الأنيميشن (حركة العناصر)",h:"كيف تتحرك العناصر. اختار حتى 3.",max:3,it:[["ANI-SPRING","سبرنغ","ارتداد ناعم"],["ANI-FLOW","انسياب","حركة سائلة"],["ANI-PHYSICS","فيزياء","وزن وتصادم"],["ANI-STAGGER","تتابع","عنصر بعد عنصر"],["ANI-BLURIN","دخول ضبابي","يظهر من ضباب"],["ANI-MORPH","مورف","يتحول لشكل ثاني"],["ANI-BREATHE","تنفس","نبض خفيف دائم"],["ANI-TRAIL","أثر","ذيل ورا الحركة"],["ANI-POP","بوب","يظهر بنطة"],["ANI-WIPE","مسح","يظهر بكشط"],["ANI-SLIDE","انزلاق","يدخل من جنب"],["ANI-DRAW","رسم","يرتسم بخط"]]},
- {s:2,k:"cm",t:"حركة الكاميرا",h:"اختار حتى 2.",max:2,it:[["CAM-PUSH","دفع","تقرب ناعم"],["CAM-GLIDE","انسياب","تمشي بدون توقف"],["CAM-MATCHZOOM","زوم مطابق","نغطس لمشهد جديد"],["CAM-PARALLAX","بارالاكس","طبقات بسرع مختلفة"],["CAM-PUNCH","ضربة","هزة وقت التأثير"],["CAM-HOLD","ثابتة","بدون حركة"],["CAM-ORBIT","مدار","تدور حول الشي"],["CAM-DIVE","غطسة","تدخل بالشاشة"],["CAM-WHIP","سويب سريع","لفة سريعة"]]},
- {s:2,k:"tr",t:"الانتقالات",h:"بين المشاهد. اختار حتى 2.",max:2,it:[["T1","مورف","الشي نفسه يتحول"],["T2","زوم مطابق","نغطس داخل عنصر"],["T3","سويب","لفة كاميرا"],["T4","مسح زجاجي","زجاج يمسح"],["T5","سائل","موجة سائلة"],["T6","وميض ضوء","فلاش خفيف"],["T7","انزلاق","يدفع المشهد"],["T8","بدون قطع","بورد مستمر"]]},
- {s:2,k:"d3",t:"مشاهد 3D (خريطة، مدينة، مجسمات)",h:"من محرك الـ3D الجاهز. اختار حتى 2.",max:2,it:[["D3-PHONE","تلفون 3D","واجهة على شاشة والكاميرا تغطس"],["D3-MAP","خريطة 3D","مركز ومناطق وخطوط (خريطة)"],["D3-STAGE","مسرح ليلي","شاشة LED وجمهور وسيلويت بلا ملامح"],["D3-CITY","مدينة وشارع","عمارات تنبني وسيارات وإضاءة سينمائية"],["D3-BOARD","بورد مخطط من فوق","النقطة ترسم والأبراج تصعد"],["D3-OBJ","مجسمات حرة","مكعب، كرة، أيقونات، بطاقات"],["D3-MOCK","موكاب منتج","منتج على خلفية 3D"],["D3-NONE","بدون 3D","2D فقط"]]}
+ {s:1,k:"sz",t:"المقاس",h:"حسب وين تنشر.",max:999,it:[["Z1","1080×1920","ريل، ستوري، تيك توك"],["Z2","1080×1350","بوست وكاروسل 4:5"],["Z3","1080×1080","بوست مربع"],["Z4","1920×1080","يوتيوب أفقي"],["Z5","1280×720","ثمبنيل يوتيوب"]]},
+ {s:1,k:"bg",t:"الخلفية",h:"المحتوى الشخصي ما ياخذ خلفية سادة.",max:999,it:[["B1","أشكال مضببة","دوائر ناعمة ببارالاكس (الحالي)"],["B2","تدرج مش / أورورا","ألوان تنساب"],["B3","سادة ناعمة","خلفية لون واحد"],["B4","حبيبات فيلم","نسيج سينمائي"],["B5","طبقات زجاج","زجاج فوق زجاج"],["B6","ورق منسوج","نسيج ورقي دافئ"],["B7","داكنة ليلية","خلفية غامقة وإضاءة"]]},
+ {s:1,k:"sh",t:"شكل الحواف",h:"استدارة العناصر.",max:999,it:[["R0","حادة","زوايا قائمة"],["R1","ناعمة","استدارة 16"],["R2","مدورة","استدارة 28"],["R3","حبة / كبسولة","دائرية كاملة"]]},
+ {s:1,k:"dp",t:"العمق والظل",h:"إحساس الطبقات.",max:999,it:[["D0","مسطح","بدون ظل"],["D1","ظل ناعم","ظل خفيف"],["D2","زجاج","شفافية وحدود بيضاء"],["D3","كلاي / منفوخ","ظل داخلي وخارجي"]]},
+ {s:1,k:"md",t:"المزاج",h:"اختار كم تريد، بدون حد.",max:999,it:[["V1","هادي","بطيء وناعم"],["V2","حماسي","سريع وقوي"],["V3","سينمائي","تباين وضوء"],["V4","مرح","ألوان وحركة نط"],["V5","فخم","بسيط ومساحات"],["V6","تقني","دقيق وأرقام"],["V7","دافئ","إنساني وقصصي"]]},
+ {s:2,k:"an",t:"الأنيميشن (حركة العناصر)",h:"كيف تتحرك العناصر. اختار كم تريد، بدون حد.",max:999,it:[["ANI-SPRING","سبرنغ","ارتداد ناعم"],["ANI-FLOW","انسياب","حركة سائلة"],["ANI-PHYSICS","فيزياء","وزن وتصادم"],["ANI-STAGGER","تتابع","عنصر بعد عنصر"],["ANI-BLURIN","دخول ضبابي","يظهر من ضباب"],["ANI-MORPH","مورف","يتحول لشكل ثاني"],["ANI-BREATHE","تنفس","نبض خفيف دائم"],["ANI-TRAIL","أثر","ذيل ورا الحركة"],["ANI-POP","بوب","يظهر بنطة"],["ANI-WIPE","مسح","يظهر بكشط"],["ANI-SLIDE","انزلاق","يدخل من جنب"],["ANI-DRAW","رسم","يرتسم بخط"]]},
+ {s:2,k:"cm",t:"حركة الكاميرا",h:"اختار كم تريد، بدون حد.",max:999,it:[["CAM-PUSH","دفع","تقرب ناعم"],["CAM-GLIDE","انسياب","تمشي بدون توقف"],["CAM-MATCHZOOM","زوم مطابق","نغطس لمشهد جديد"],["CAM-PARALLAX","بارالاكس","طبقات بسرع مختلفة"],["CAM-PUNCH","ضربة","هزة وقت التأثير"],["CAM-HOLD","ثابتة","بدون حركة"],["CAM-ORBIT","مدار","تدور حول الشي"],["CAM-DIVE","غطسة","تدخل بالشاشة"],["CAM-WHIP","سويب سريع","لفة سريعة"]]},
+ {s:2,k:"tr",t:"الانتقالات",h:"بين المشاهد. اختار كم تريد، بدون حد.",max:999,it:[["T1","مورف","الشي نفسه يتحول"],["T2","زوم مطابق","نغطس داخل عنصر"],["T3","سويب","لفة كاميرا"],["T4","مسح زجاجي","زجاج يمسح"],["T5","سائل","موجة سائلة"],["T6","وميض ضوء","فلاش خفيف"],["T7","انزلاق","يدفع المشهد"],["T8","بدون قطع","بورد مستمر"]]},
+ {s:2,k:"d3",t:"مشاهد 3D (خريطة، مدينة، مجسمات)",h:"من محرك الـ3D الجاهز. اختار كم تريد، بدون حد.",max:999,it:[["D3-PHONE","تلفون 3D","واجهة على شاشة والكاميرا تغطس"],["D3-MAP","خريطة 3D","مركز ومناطق وخطوط (خريطة)"],["D3-STAGE","مسرح ليلي","شاشة LED وجمهور وسيلويت بلا ملامح"],["D3-CITY","مدينة وشارع","عمارات تنبني وسيارات وإضاءة سينمائية"],["D3-BOARD","بورد مخطط من فوق","النقطة ترسم والأبراج تصعد"],["D3-OBJ","مجسمات حرة","مكعب، كرة، أيقونات، بطاقات"],["D3-MOCK","موكاب منتج","منتج على خلفية 3D"],["D3-NONE","بدون 3D","2D فقط"]]}
 ];
 /* ===== v3 previews ===== */
 const PA="#6A3DFF",PC="#19D3FF",PY="#FFB020",IK="#0F1230";
@@ -492,8 +491,9 @@ function roles(list){const l=list.slice();while(l.length<8){const b=l[l.length-1
  const sf=[bg[0]+(255-bg[0])*.6,bg[1]+(255-bg[1])*.6,bg[2]+(255-bg[2])*.6];
  return[bg,ink,rest[0],rest[1],rest[2],sf,rest[rest.length-1],rest[3]||rest[0]].map(hex)}
 
-const S={nm:"",pg:"حسابي الشخصي",ty:"فيديو",ff:"Tajawal",fh:"ExtraBold",fb:"Medium",pal:"new",col:null,vs:"G01",ms:["M01"],pt:"P01",pm:["C01","C07"],ex:[],sz:["Z1"],bg:["B1"],sh:["R2"],dp:["D2"],md:["V3"],an:["ANI-SPRING","ANI-MORPH"],cm:["CAM-GLIDE"],tr:["T1"],d3:["D3-NONE"],rl:"",rt:[],rn:"",rc:[],rname:"",lk:[0,0,0,0,0,0,0,0,0,0,0,0],rid:""};
+const S={nm:"",pg:"حسابي الشخصي",ty:"فيديو",ff:["Tajawal"],fw:{"Tajawal":["ExtraBold","Medium"]},pal:"new",col:null,vs:["G01"],ms:["M01"],pt:["P01"],pm:["C01","C07"],ex:[],sz:["Z1"],bg:["B1"],sh:["R2"],dp:["D2"],md:["V3"],an:["ANI-SPRING","ANI-MORPH"],cm:["CAM-GLIDE"],tr:["T1"],d3:["D3-NONE"],rl:"",rt:[],rn:"",rc:[],rname:"",lk:[0,0,0,0,0,0,0,0,0,0,0,0],rid:""};
 const $=id=>document.getElementById(id);
+function fix(){if(typeof S.ff==="string"){const k=S.ff;S.ff=[k];S.fw={};S.fw[k]=[S.fh||"Regular",S.fb||"Regular"].filter((x,i,a)=>a.indexOf(x)===i)}if(!S.fw)S.fw={};S.ff.forEach(k=>{if(!S.fw[k])S.fw[k]=[Object.keys(FONTS[k].w)[0]]});if(typeof S.vs==="string")S.vs=[S.vs];if(typeof S.pt==="string")S.pt=[S.pt]}
 const pal=()=>PALS.find(p=>p.k===S.pal);
 if(!S.col)S.col=pal().c.map(x=>x.slice());
 function chips(id,arr,key){const el=$(id);el.innerHTML="";arr.forEach(v=>{const b=document.createElement("button");b.className="chip"+(S[key]===v?" on":"");b.textContent=v;b.onclick=()=>{S[key]=v;render()};el.appendChild(b)})}
@@ -501,19 +501,19 @@ function cards(id,items,build,isOn,pick){const el=$(id);el.innerHTML="";items.fo
 function render(){
  chips("pg",["حسابي الشخصي","شركتي أو مشروعي","براند ثاني"],"pg");
  chips("ty",["فيديو","ريل","بوست","كاروسل","غلاف","ستوري","ثمبنيل"],"ty");
- cards("ff",Object.keys(FONTS),k=>`<b style="font-size:17px">${k}</b><small>${FONTS[k].ar} — ${FONTS[k].use}</small>`,k=>S.ff===k,k=>{S.ff=k;const w=Object.keys(FONTS[k].w);S.fh=w.includes("ExtraBold")?"ExtraBold":w[w.length-1];S.fb=w.includes("Medium")?"Medium":(w.includes("Regular")?"Regular":w[0])});
- const ws=Object.keys(FONTS[S.ff].w);chips("fh",ws,"fh");chips("fb",ws,"fb");
+ cards("ff",Object.keys(FONTS),k=>`<b style="font-size:17px">${k}</b><small>${FONTS[k].ar} — ${FONTS[k].use}</small>`,k=>S.ff.includes(k),k=>{if(S.ff.includes(k)){if(S.ff.length>1){S.ff=S.ff.filter(x=>x!==k);delete S.fw[k]}}else{S.ff.push(k);const w=Object.keys(FONTS[k].w);S.fw[k]=[w.includes("ExtraBold")?"ExtraBold":w[w.length-1]]}});
+ const fx=$("fx");fx.innerHTML="";S.ff.forEach(k=>{const d=document.createElement("div");d.innerHTML=`<div class="hint" style="margin:12px 0 6px">أوزان ${k}</div><div class="row"></div>`;const row=d.querySelector(".row");Object.keys(FONTS[k].w).forEach(w=>{const b=document.createElement("button");const on=(S.fw[k]||[]).includes(w);b.className="chip"+(on?" on":"");b.textContent=w;b.onclick=()=>{const a=S.fw[k]||[];S.fw[k]=on?(a.length>1?a.filter(x=>x!==w):a):[...a,w];render()};row.appendChild(b)});fx.appendChild(d)});
  const pr=$("pal");pr.innerHTML="";let lg="";PALS.forEach(p=>{if(p.g!==lg){lg=p.g;const h=document.createElement("div");h.className="pg";h.textContent=lg;pr.appendChild(h)}const b=document.createElement("button");b.className="chip"+(S.pal===p.k?" on":"");b.textContent=p.n;b.onclick=()=>{S.pal=p.k;S.col=p.c.map(x=>x.slice());render()};pr.appendChild(b)});
  $("bar").innerHTML=S.col.map(c=>{const r=parseInt(c[1].slice(1,3),16),g=parseInt(c[1].slice(3,5),16),b=parseInt(c[1].slice(5,7),16),tc=(.299*r+.587*g+.114*b)>150?"#0F1230":"#fff";return`<div style="background:${c[1]};color:${tc}"><span>${c[0]}</span>${c[1]}</div>`}).join("");
  const sw=$("sws");sw.innerHTML="";S.col.forEach((c,i)=>{const d=document.createElement("div");d.className="sw";d.innerHTML=`<span>${c[0]}</span><input type="color" value="${c[1]}"><input type="text" value="${c[1]}" maxlength="7"><button class="lk${S.lk[i]?" on":""}">🔒</button>`;const [pk,tx]=d.querySelectorAll("input");d.querySelector(".lk").onclick=()=>{S.lk[i]=S.lk[i]?0:1;render()};pk.oninput=()=>{c[1]=pk.value.toUpperCase();tx.value=c[1];upd()};tx.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(tx.value)){c[1]=tx.value.toUpperCase();pk.value=c[1]}else tx.value=c[1];upd()};sw.appendChild(d)});
- cards("vs",VS,v=>pv(v[0])+`<span class="code">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.vs===v[0],v=>S.vs=v[0]);
- cards("ms",MS,v=>`<div class="stage m ${v[3]}">${v[4]}</div><span class="code" style="margin-top:6px">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.ms.includes(v[0]),v=>{S.ms=S.ms.includes(v[0])?S.ms.filter(x=>x!==v[0]):[...S.ms,v[0]].slice(-3);if(!S.ms.length)S.ms=[v[0]]});
- cards("pt",PT,v=>`<img src="data:image/png;base64,${IMG[+v[0].slice(1)-1]}" alt=""><span class="code">${v[0]}</span><b>${v[1]}</b>`,v=>S.pt===v[0],v=>S.pt=v[0]);
- cards("pm",PM,v=>pv(v[0])+`<span class="code">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.pm.includes(v[0]),v=>{S.pm=S.pm.includes(v[0])?S.pm.filter(x=>x!==v[0]):[...S.pm,v[0]].slice(-3);if(!S.pm.length)S.pm=[v[0]]});
+ cards("vs",VS,v=>pv(v[0])+`<span class="code">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.vs.includes(v[0]),v=>{S.vs=S.vs.includes(v[0])?S.vs.filter(x=>x!==v[0]):[...S.vs,v[0]];if(!S.vs.length)S.vs=[v[0]]});
+ cards("ms",MS,v=>`<div class="stage m ${v[3]}">${v[4]}</div><span class="code" style="margin-top:6px">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.ms.includes(v[0]),v=>{S.ms=S.ms.includes(v[0])?S.ms.filter(x=>x!==v[0]):[...S.ms,v[0]];if(!S.ms.length)S.ms=[v[0]]});
+ cards("pt",PT,v=>`<img src="data:image/png;base64,${IMG[+v[0].slice(1)-1]}" alt=""><span class="code">${v[0]}</span><b>${v[1]}</b>`,v=>S.pt.includes(v[0]),v=>{S.pt=S.pt.includes(v[0])?S.pt.filter(x=>x!==v[0]):[...S.pt,v[0]];if(!S.pt.length)S.pt=[v[0]]});
+ cards("pm",PM,v=>pv(v[0])+`<span class="code">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small>`,v=>S.pm.includes(v[0]),v=>{S.pm=S.pm.includes(v[0])?S.pm.filter(x=>x!==v[0]):[...S.pm,v[0]];if(!S.pm.length)S.pm=[v[0]]});
  const ex=$("ex");ex.innerHTML="";S.ex.forEach((e,i)=>{const d=document.createElement("div");d.className="ex";d.innerHTML=`<input type="text" value="${e[0]}" readonly><input type="text" value="${e[1]}" readonly style="direction:ltr"><button>×</button>`;d.querySelector("button").onclick=()=>{S.ex.splice(i,1);render()};ex.appendChild(d)});
 
  [1,2].forEach(sl=>{const box=$("gx"+sl);box.innerHTML="";GR.filter(g=>g.s===sl).forEach(g=>{const sec=document.createElement("section");sec.innerHTML=`<h2><i></i>${g.t}</h2><p class="hint">${g.h}</p><div class="grid"></div>`;const gr=sec.querySelector(".grid");
-  g.it.forEach(v=>{const b=document.createElement("button");const on=S[g.k].includes(v[0]);b.className="opt"+(on?" on":"");b.innerHTML=pv(v[0])+`<span class="code">${v[0]}</span><b>${/[\u0600-\u06FF]/.test(v[1])?v[1]:`<bdi dir="ltr">${v[1]}</bdi>`}</b><small>${v[2]}</small>`;b.onclick=()=>{S[g.k]=on?S[g.k].filter(x=>x!==v[0]):[...S[g.k],v[0]].slice(-g.max);if(!S[g.k].length)S[g.k]=[v[0]];render()};gr.appendChild(b)});box.appendChild(sec)})});
+  g.it.forEach(v=>{const b=document.createElement("button");const on=S[g.k].includes(v[0]);b.className="opt"+(on?" on":"");b.innerHTML=pv(v[0])+`<span class="code">${v[0]}</span><b>${/[\u0600-\u06FF]/.test(v[1])?v[1]:`<bdi dir="ltr">${v[1]}</bdi>`}</b><small>${v[2]}</small>`;b.onclick=()=>{S[g.k]=on?S[g.k].filter(x=>x!==v[0]):[...S[g.k],v[0]];if(!S[g.k].length)S[g.k]=[v[0]];render()};gr.appendChild(b)});box.appendChild(sec)})});
  const rt=$("rt");rt.innerHTML="";RT.forEach(v=>{const b=document.createElement("button");b.className="chip"+(S.rt.includes(v)?" on":"");b.textContent=v;b.onclick=()=>{S.rt=S.rt.includes(v)?S.rt.filter(x=>x!==v):[...S.rt,v];render()};rt.appendChild(b)});
  $("rl").value=S.rl;$("rn").value=S.rn;
  const rp=$("rp");rp.innerHTML="";if(S.rname){rp.innerHTML=`<div class="hint">الملف: ${S.rname}</div>`}
@@ -522,22 +522,23 @@ function render(){
  upd();list();obs();
 }
 function card(){
- const f=FONTS[S.ff],id=w=>f.w[w]||"";
+ const KS=k=>Object.keys(FONTS[k].w),sw=(k)=>(S.fw[k]||[KS(k)[0]]).slice().sort((a,b)=>KS(k).indexOf(a)-KS(k).indexOf(b)),srcT=k=>FONTS[k].src==="attach"?"attach (I will send the font file, else use nearest bundled font)":"bundled";
+ const fT=S.ff[0],fB=S.ff[1]||S.ff[0],wT=sw(fT).slice(-1)[0],wB=fB===fT?sw(fB)[0]:sw(fB)[0];
  const nm=(arr,list)=>arr.map(c=>{const m=list.find(x=>x[0]===c);return c+" "+(m?m[1]:"")}).join(" + ");
  const g=k=>nm(S[k],GR.find(x=>x.k===k).it);
- const ms=nm(S.ms,MS),pt=PT.find(p=>p[0]===S.pt),vs=VS.find(v=>v[0]===S.vs);
+ const ms=nm(S.ms,MS),pt=0;
  const K=["background","ink","primary","secondary","accent","surface","muted","highlight"];
  const L=["=== VISUAL IDENTITY ===",`name: ${S.nm||"-"}`,`page: ${S.pg}`,`type: ${S.ty}`,`size: ${g("sz")}`,"",
- "FONTS (bundled in the skill; never use system or default fonts)",`title: ${S.ff} ${S.fh} | file: ${id(S.fh)} | source: ${f.src==="attach"?"attach (I will send the font file, else use nearest bundled font)":"bundled"}`,`body: ${S.ff} ${S.fb} | file: ${id(S.fb)} | source: ${f.src==="attach"?"attach":"bundled"}`,"",
+ "FONTS (bundled in the skill; never use system or default fonts)",`title: ${fT} ${wT} | file: ${FONTS[fT].w[wT]} | source: ${srcT(fT)}`,`body: ${fB} ${wB} | file: ${FONTS[fB].w[wB]} | source: ${srcT(fB)}`,...S.ff.map((k,i)=>`font_${i+1}: ${k} | weights: ${sw(k).join(", ")} | files: ${sw(k).map(w=>FONTS[k].w[w]).join(", ")} | source: ${srcT(k)}`),"",
  "COLORS (use exact hex)",...S.col.map((c,i)=>`${K[i]||"extra"+(i-7)}: ${c[1]}  (${c[0]})`),
  `gradient: ${S.col[2][1]} -> ${S.col[3][1]}`,"",
- "LOOK",`visual_style: ${vs[0]} ${vs[1]}`,`background: ${g("bg")}`,`corners: ${g("sh")}`,`depth: ${g("dp")}`,`mood: ${g("md")}`,"",
+ "LOOK",`visual_style: ${nm(S.vs,VS)}`,`background: ${g("bg")}`,`corners: ${g("sh")}`,`depth: ${g("dp")}`,`mood: ${g("md")}`,"",
  "MOTION",`motion_style: ${ms}`,`animation: ${g("an")}`,`camera: ${g("cm")}`,`transitions: ${g("tr")}`,`scene_3d: ${g("d3")} (engine3d in the Marketing Agency skill, section D3)`,"",
- "POINTER",`pointer: ${pt[0]} ${pt[1]} | image: assets/pointers/${pt[0]}.png`,`pointer_motion: ${S.pm.map(c=>c+" "+PM.find(x=>x[0]===c)[1]).join(", ")}`];;
+ "POINTER",...S.pt.map(c=>{const q=PT.find(x=>x[0]===c);return`pointer: ${q[0]} ${q[1]} | image: assets/pointers/${q[0]}.png`}),`pointer_motion: ${S.pm.map(c=>c+" "+PM.find(x=>x[0]===c)[1]).join(", ")}`];;
  if(S.rl||S.rn||S.rt.length||S.rname||S.rc.length){L.push("","REFERENCE (take style only, never copy content, characters, text or logos)");
   if(S.rl)L.push(`link: ${S.rl}`);if(S.rt.length)L.push(`take_from_it: ${S.rt.join(", ")}`);if(S.rn)L.push(`note: ${S.rn}`);if(S.rname)L.push(`file: ${S.rname} (kept on my device; I will send it in chat)`);if(S.rc.length)L.push(`reference_colors: ${S.rc.join(" ")}`)}
  if(S.ex.length){L.push("","EXTRA IMAGES (I will send these files in chat or give a link)",...S.ex.map(e=>`${e[0]}: ${e[1]}`))}
- L.push("","INSTRUCTIONS: Design exactly per this card. Fonts and pointer images come from the skill (or the files I attach). Any change to colors or fonts needs my approval. Reply in the language I write in.","generator: Marketing Agency Studio identity page v1");
+ L.push("","INSTRUCTIONS: Design exactly per this card. Fonts and pointer images come from the skill (or the files I attach). Any change to colors or fonts needs my approval. Reply in the language I write in.","generator: Marketing Agency Studio identity page v2");
  return L.join("\n")}
 function upd(){$("out").textContent=card()}
 const toast=t=>{const e=$("ts");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)};
@@ -545,7 +546,7 @@ $("nm").oninput=e=>{S.nm=e.target.value;upd()};
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(card());toast("اننسخت البطاقة")}catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("حدد البطاقة وانسخها يدوي")}};
 $("ea").onclick=()=>{const l=$("el").value.trim(),m=$("ei").value.trim();if(!l||!m){toast("اكتب الاسم واسم الملف أو رابطه");return}S.ex.push([l,m]);$("el").value="";$("ei").value="";render()};
 function store(){try{return JSON.parse(localStorage.getItem("hid")||"[]")}catch(e){return[]}}
-function list(){const el=$("sv");el.innerHTML="";const a=store();if(!a.length){el.innerHTML='<div class="hint">ما اكو هويات محفوظة بعد.</div>';return}a.forEach((s,i)=>{const d=document.createElement("div");d.className="sv";d.innerHTML=`<span>${s.nm||"بدون اسم"}</span><span><button>فتح</button> <button style="background:#ff5e7a">حذف</button></span>`;const [o,x]=d.querySelectorAll("button");o.onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(s)));$("nm").value=S.nm;render();toast("انفتحت")};x.onclick=()=>{a.splice(i,1);try{localStorage.setItem("hid",JSON.stringify(a))}catch(e){}list()};el.appendChild(d)})}
+function list(){const el=$("sv");el.innerHTML="";const a=store();if(!a.length){el.innerHTML='<div class="hint">ما اكو هويات محفوظة بعد.</div>';return}a.forEach((s,i)=>{const d=document.createElement("div");d.className="sv";d.innerHTML=`<span>${s.nm||"بدون اسم"}</span><span><button>فتح</button> <button style="background:#ff5e7a">حذف</button></span>`;const [o,x]=d.querySelectorAll("button");o.onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(s)));fix();$("nm").value=S.nm;render();toast("انفتحت")};x.onclick=()=>{a.splice(i,1);try{localStorage.setItem("hid",JSON.stringify(a))}catch(e){}list()};el.appendChild(d)})}
 $("sa").onclick=()=>{const a=store();a.unshift(JSON.parse(JSON.stringify(S)));try{localStorage.setItem("hid",JSON.stringify(a.slice(0,20)));toast("انحفظت")}catch(e){toast("ما كدرت أحفظ هنا، انسخ البطاقة")}list()};
 $("rl").oninput=e=>{S.rl=e.target.value.trim();upd()};
 $("rn").oninput=e=>{S.rn=e.target.value;upd()};
@@ -563,11 +564,11 @@ const dz=$("dz");dz.onclick=pickF;
 ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("on")}));
 dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)useFile(f)});
 document.addEventListener("paste",e=>{const f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];if(f)useFile(f)});
-$("addc").onclick=()=>{if(S.col.length>=12){toast("الحد 12 لون");return}const b=S.col[2][1];S.col.push(["لون إضافي",hsl(parseInt(b.slice(1,3),16)*1.4+S.col.length*47,70,55)]);S.pal="custom";render()};
+$("addc").onclick=()=>{if(S.col.length>=30){toast("الحد 30 لون");return}const b=S.col[2][1];S.col.push(["لون إضافي",hsl(parseInt(b.slice(1,3),16)*1.4+S.col.length*47,70,55)]);S.pal="custom";render()};
 $("delc").onclick=()=>{if(S.col.length<=5){toast("أقل شي 5 ألوان");return}S.col.pop();S.pal="custom";render()};
-$("rall").onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];GR.forEach(g=>{const n=g.max>1?1+Math.floor(Math.random()*g.max):1,s=new Set();while(s.size<n)s.add(pk(g.it)[0]);S[g.k]=[...s]});
- S.ff=pk(Object.keys(FONTS));const w=Object.keys(FONTS[S.ff].w);S.fh=w.includes("ExtraBold")?"ExtraBold":w[w.length-1];S.fb=w.includes("Medium")?"Medium":(w.includes("Regular")?"Regular":w[0]);
- S.vs=pk(VS)[0];S.pt=pk(PT)[0];S.ms=[pk(MS)[0],pk(MS)[0]].filter((x,i,a)=>a.indexOf(x)===i);S.pm=[pk(PM)[0],pk(PM)[0]].filter((x,i,a)=>a.indexOf(x)===i);
+$("rall").onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];GR.forEach(g=>{const n=Math.min(g.it.length,1+Math.floor(Math.random()*3)),s=new Set();while(s.size<n)s.add(pk(g.it)[0]);S[g.k]=[...s]});
+ const fk=pk(Object.keys(FONTS));S.ff=[fk];S.fw={};S.fw[fk]=[Object.keys(FONTS[fk].w).slice(-1)[0]];
+ S.vs=[pk(VS)[0]];S.pt=[pk(PT)[0]];S.ms=[pk(MS)[0],pk(MS)[0]].filter((x,i,a)=>a.indexOf(x)===i);S.pm=[pk(PM)[0],pk(PM)[0]].filter((x,i,a)=>a.indexOf(x)===i);
  const n=rndPal();S.col.forEach((c,i)=>{if(!S.lk[i])c[1]=n[i]||c[1]});S.pal="custom";render();toast("اختيار عشوائي، عدل اللي ما يعجبك")};
 render();
 </script>

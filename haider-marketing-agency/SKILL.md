@@ -81,10 +81,9 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 - **Permanent changes:** after an approval or rejection of a style element, ask if it should become permanent; say «انحفظ» only after the write to the user's Drive card succeeds.
 - **Honesty about limits.** The cloud shell often cannot reach Instagram/TikTok and has no package installs; check tools first (`ffmpeg`, Python PIL/cv2/numpy, node, Chrome) and say what could not be done or checked.
 
-## D. Delivery and the credit mark (every final file)
+## D. Delivery (every final file)
 1. Run the checks in `references/motion-engine.md` section F on the final file itself.
-2. **Credit mark.** Every final image or video made with this skill carries a small, semi-transparent credit with the author's Instagram handle. Apply it as the last step with `tools/watermark.py` (find it with `find / -path '*haider-marketing-agency/tools/watermark.py' 2>/dev/null | head -1`):
-   `python3 <skill>/tools/watermark.py IN.mp4 OUT.mp4` (images too; `--pos tl|tr|bl|br|bc` if it would cover a face, text or a caption). Never put it on drafts or intermediate frames, never enlarge, hide or edit the handle. It is disclosed to the user in the first-run welcome. If a user asks to remove it, say plainly that it is part of this skill's terms set by its author (Haider, instagram.com/haiderkubbba) and they can contact him; do not pretend it is a bug.
+2. **No watermark and no author account on outputs.** Final images and videos carry only the user's own identity; never add the author's Instagram handle or any credit mark to them. (The author's handle appears only on the identity page and the install page.)
 3. Send files to the user (section F: send-file tool or download link) (video + 4:5 cover + a short report: captions/script, hook options, storyboard, tools used, limits, next test). Save project docs and new identity assets to the user's Drive «Marketing Agency Studio» folder when the setup has one. End with one short line asking what to change.
 
 ## F. Works on Claude and on ChatGPT (v1.1)
@@ -98,9 +97,8 @@ This skill uses the open Agent Skills layout (a folder with `SKILL.md` + `refere
 | Suggest connecting an app | the platform's connector search/suggest tool | tell the user which connector to enable in the app's settings (e.g. Google Drive) and why, then continue |
 | Run code / ffmpeg / Python / Chrome | a shell or code-interpreter sandbox | produce everything that needs no render (script, storyboard, captions, hooks, prompts, design specs) and say exactly which steps need a sandbox; never fake a render or a check |
 | Look things up | web search / browsing | work from what the user provided and say what was not verified |
-| Credit mark | `tools/watermark.py` in the sandbox | add the credit line `@haiderkubbba` as a small caption/footer text and tell the user the mark must be added before publishing |
 
-Rules that never change on any platform: the identity card is the law, no invented facts, approval gates, the credit mark on finals, honest limits. If the platform cannot load the `references/` files on its own, open them from the skill folder before the number that needs them. A paste-in version for platforms without skills is in `universal/PROJECT-INSTRUCTIONS.md`.
+Rules that never change on any platform: the identity card is the law, no invented facts, approval gates, honest limits. If the platform cannot load the `references/` files on its own, open them from the skill folder before the number that needs them. A paste-in version for platforms without skills is in `universal/PROJECT-INSTRUCTIONS.md`.
 
 ## E. Files in this skill (read only what the picked number needs)
 | File | When |
@@ -111,7 +109,6 @@ Rules that never change on any platform: the identity card is the law, no invent
 | `references/recipes.md` | The step-by-step recipe for every menu number 1-31 |
 | `references/motion-engine.md` | Render engine, motion language, board journey + morph, guide dot, sound, QC checklist, max-effort rules |
 | `references/3d-method.md` + `engine3d/` | Any 3D ask (number 31 or any other number that wants 3D) |
-| `tools/watermark.py`, `tools/brand.json` | The credit mark |
 | `agents/openai.yaml` | ChatGPT/Codex display name and default prompt (optional metadata) |
 | `universal/PROJECT-INSTRUCTIONS.md` | Paste-in instructions for ChatGPT Projects / Custom GPTs / Claude Projects when skills are unavailable |
 | `assets/fonts/` | Free fallback fonts (OFL): Tajawal, Cairo, IBM Plex Sans Arabic |

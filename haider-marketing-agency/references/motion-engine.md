@@ -3,7 +3,7 @@
 Colours, fonts and style always come from the identity card. Numbers here are starting values, not fixed rules; the user's request overrides them. Never claim a tool is installed without testing it.
 
 ## Environment check first (any platform)
-Rendering (video, 3D, image files, the credit mark) needs a shell or code-interpreter sandbox with Python/Pillow and ffmpeg (Chrome only for the 3D engine). Test what exists before promising anything. In a plain chat with no sandbox, still do every part that is text or specs (hooks, scripts, storyboards, captions, voiceover text, content plans, design briefs, prompts for other tools) and state clearly which steps need a sandbox; never fake a render or a check.
+Rendering (video, 3D, image files) needs a shell or code-interpreter sandbox with Python/Pillow and ffmpeg (Chrome only for the 3D engine). Test what exists before promising anything. In a plain chat with no sandbox, still do every part that is text or specs (hooks, scripts, storyboards, captions, voiceover text, content plans, design briefs, prompts for other tools) and state clearly which steps need a sandbox; never fake a render or a check.
 
 ## D. Shared engine (works in the cloud: no installs, often no Chrome)
 - Check tools first: `ffmpeg`, Python PIL/cv2/numpy, node, Chrome. Default render: Python + Pillow frames piped as raw RGB into ffmpeg; Playwright/HTML canvas only if Chrome works; Remotion only if `npx remotion` runs.
@@ -43,7 +43,7 @@ Rendering (video, 3D, image files, the credit mark) needs a shell or code-interp
 1. Contact sheet of every beat (start, peak, end of each event) and full-size crops of every text line; look at all of them before the full render; fix, then render.
 2. Checklist: the card's colours (hex) and fonts, Arabic letters connected and spelled right (read every word back against the source), safe zone, 0 face-overlap frames, guide dot timing, shakes only on hits, duration, loudness, plays on iPhone. Say honestly what could not be checked.
 3. After the full render, extract frames from the final MP4 itself at each event and check again; anything off gets a fix and a re-render of that part.
-4. Credit mark (SKILL.md section D), then send: MP4 + 4:5 cover (hook text + face, centre-safe) + a short report. Save project decisions to the user's Drive folder only with a yes.
+4. Send (no watermark): MP4 + 4:5 cover (hook text + face, centre-safe) + a short report. Save project decisions to the user's Drive folder only with a yes.
 
 ## H. Max-effort mode (always on)
 - **Understand fully first.** Read or transcribe all of the input; list the user's words, facts, timings and constraints before planning. Ask once if anything is unclear; never guess the meaning.
