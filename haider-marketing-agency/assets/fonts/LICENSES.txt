@@ -752,3 +752,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+===== Added in v5 =====
+Readex Pro, Alexandria, Rubik, El Messiri, Lalezar, Changa, Mada, Reem Kufi, Vazirmatn, Noto Kufi Arabic, Zain, Marhey, Aref Ruqaa, Amiri, Rakkas, Lemonada: all SIL Open Font License 1.1, downloaded from github.com/google/fonts (ofl/). Each family keeps its own copyright line from its upstream project; OFL-new-fonts-sample.txt holds the license text (El Messiri's header shown as a sample). Free to use, embed and redistribute with this skill; not to be sold on their own.

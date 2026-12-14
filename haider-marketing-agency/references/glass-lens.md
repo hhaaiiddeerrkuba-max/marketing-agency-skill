@@ -39,3 +39,17 @@ Higher `refr` + `bezel` = more liquid; `disp` 0 removes the rainbow.
 
 ## Web / Safari
 The page above renders the same lens with WebGL (it samples a canvas texture, so it also works on iPhone Safari). CSS `backdrop-filter: url(#svg)` bending only works in Chromium, so use WebGL for the web.
+
+
+## Glass as a surface (GL-TEXT, GL-WINDOW, GL-3D, GL-MORPH)
+
+The glass is not only a lens. The same optics can take the shape of a word, a window/card, the silhouette of a 3D object, or morph between shapes, and whatever is behind it shows the same bending.
+
+```python
+from lens import text_mask, rrect_mask, morph_masks, apply_glass
+m = text_mask(W, H, "موشن", font_path, 220, W/2, H/2)   # whole word, RTL (never split letters)
+frame = apply_glass(frame, m)
+# window: rrect_mask(W, H, cx, cy, w, h, r)   3D object: its alpha channel as the mask
+# morph:  apply_glass(frame, morph_masks(mask_a, mask_b, t))   # SDF mix, refraction stays on all the way
+```
+Rules: the background behind the glass must keep moving; one glass surface per scene; never over the face; the preview on the identity page is a CSS approximation (real refraction only in Chrome), the engine is the real thing.
