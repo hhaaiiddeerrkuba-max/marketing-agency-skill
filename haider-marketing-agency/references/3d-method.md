@@ -111,3 +111,7 @@ Common: `uScene`, `uCam`, `uTgt`, `uFov` (radians, vertical), `uRoll`, `uT` (tim
 - **WebGL uniform types:** the page sets float, vec2, vec3, vec4, int and mat3 uniforms by name. A new uniform of another type needs a case in `setU` in scene.html, or it stays at zero without any error (that is how the 3D cars stayed invisible on the first board test).
 - **Many repeated parts** (for example hundreds of nails on a board): do not use 16 free objects; write a module with domain repetition (like `crowd()` or the city), or use a Three.js page (see `khayt-w-athar/14-3d-mockup-method.md`).
 - **Sound helpers for city scenes:** `A.rumble(t0, t1)` traffic bed, `A.passby(t)` a car crossing the camera (the example computes the crossing times from the same car layout as the shader), `A.riser(t0, t1)` + `A.boom(t1)` for the build-up and its finish.
+
+
+## Deep layers and the floating card (`engine3d/deep-layers/`)
+For **D3-LAYERS** and **D3-FLOAT** (and the CAM-AUTO camera rule) use the tested engines in `engine3d/deep-layers/` (see its README): `deep3d.py` + `fast.py` for posts that split into 3D layers, `board3d.py` for one floating card with a camera that dives, pulls back and dives again, `audio4.py` for music and one sound per camera move. Same order as above: stills of every beat → look and fix → render in chunks → sound → QC frames from the final MP4. Replace every placeholder text with the user's confirmed facts only.
