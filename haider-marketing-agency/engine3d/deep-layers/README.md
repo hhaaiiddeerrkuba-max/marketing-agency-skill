@@ -8,6 +8,7 @@ Tested Python engines (Pillow + OpenCV + numpy + ffmpeg, no 3D library) for the 
 | `deep3d.py` | **D3-LAYERS**: flat posts explode into 3D layers (photo, title, price, shapes) with depth of field, soft shadows and a Hermite camera path. |
 | `fast.py` | Fast cut of `deep3d.py`: time remap, punches on hits, shake, sub-frame motion blur. |
 | `board3d.py` | **D3-FLOAT** + **CAM-AUTO**: one big card floating in the air (thickness, shadow, slow bob). The camera dives to a block, pulls back (card tilted, details soft), dives to the next. Each block has tags (question, image, contrast, many, number, self, cta); the move is picked from the tags, never the same as the last two moves. `SEED` changes the pick. |
+| `lens.py` | **LENS** (D4, ANI-LENS, T-LENS, C-LENS): iOS 26 glass lens. `apply_lens(frame, cx, cy, w, h)` bends and magnifies what is under it with a rainbow rim and a specular edge; `LensMotion` gives the spring, the stretch and the press. `python3 lens.py demo out.mp4` renders a tab-bar demo. |
 | `audio4.py` | Original music + SFX from `events.json`: each camera move gets its own sound (whip, spiral/swirl, push riser+impact, orbit, crane, dolly-zoom vertigo, tilt, slide, reveal). |
 
 ## Run
