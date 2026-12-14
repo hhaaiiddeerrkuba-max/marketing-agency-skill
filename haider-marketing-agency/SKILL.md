@@ -109,7 +109,7 @@ Rules that never change on any platform: the identity card is the law, no invent
 | `references/recipes.md` | The step-by-step recipe for every menu number 1-31 |
 | `references/motion-engine.md` | Render engine, motion language, board journey + morph, guide dot, sound, QC checklist, max-effort rules |
 | `references/3d-method.md` + `engine3d/` | Any 3D ask (number 31 or any other number that wants 3D) |
-| `engine3d/deep-layers/` | D3-FLOAT (floating card), D3-LAYERS (posts split into 3D layers) and the CAM-AUTO camera rule (move picked from the meaning of each word or image, own sound per move) |
+| `engine3d/deep-layers/` | D3-FLOAT (floating card), D3-LAYERS (posts split into 3D layers), the CAM-AUTO camera rule, and `lens.py` for the iOS 26 glass lens (D4, ANI-LENS, T-LENS, C-LENS; read `references/glass-lens.md`) |
 | `agents/openai.yaml` | ChatGPT/Codex display name and default prompt (optional metadata) |
 | `universal/PROJECT-INSTRUCTIONS.md` | Paste-in instructions for ChatGPT Projects / Custom GPTs / Claude Projects when skills are unavailable |
 | `assets/fonts/` | Free fallback fonts (OFL): Tajawal, Cairo, IBM Plex Sans Arabic |

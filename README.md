@@ -39,6 +39,11 @@ A Claude skill that works as a full creative team (edits, hooks, scripts, voiceo
 
 مصنوع بواسطة حيدر · Made by Haider · instagram.com/haiderkubbba
 
+## الجديد (14/12/2026) — عدسة الزجاج (iOS 26)
+- صفحة الهوية فيها 4 خيارات جديدة: **D4** (زجاج آيفون)، **ANI-LENS** (تحريك)، **T-LENS** (انتقال)، **C-LENS** (المؤشر نفسه عدسة).
+- المحرك: `engine3d/deep-layers/lens.py` (تكبير، انكسار الحافة بألوان، لمعة، تمدد مع الحركة، نطّة). تجربة: `python3 lens.py demo out.mp4`.
+- الشرح: `references/glass-lens.md`. الصفحة التفاعلية (WebGL، تشتغل بسفاري): https://claude.ai/artifact/2Pqe9fqYq1q4AnhbHpw7sj
+
 ## الجديد (14/12/2026) — صفحة الهوية v3
 - كل خيار تختاره تكدر تخليه **📌 ثابت** (بكل الفيديو) أو **🎯 حسب الكلمة** (ينستعمل بس وقت الكلمة اللي تحتاجه).
 - إذا اخترت أكثر من شي بقسم، تثبّت واحد **★ أساسي** والباقي داعم.
