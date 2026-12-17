@@ -7,7 +7,7 @@ A Claude skill that works as a full creative team (edits, hooks, scripts, voiceo
 ## التثبيت (الإصدار ١٫١ — Claude وChatGPT)
 **Claude:** نزّل الملف **[haider-marketing-agency.skill](../../raw/main/haider-marketing-agency.skill)** ← الإعدادات ← Skills (المهارات) ← رفع سكل (Upload). إذا منظمتك تمنع رفع السكلز اطلب من المسؤول.
 
-**ChatGPT / Codex:** السكل بصيغة Agent Skills المفتوحة (نفس المجلد). نزّل **[haider-marketing-agency.zip](../../raw/main/haider-marketing-agency.zip)** وفك الضغط، وانسخ المجلد `haider-marketing-agency` إلى مجلد السكلز: بتطبيق ChatGPT للكمبيوتر أو Codex (`.agents/skills`). حسب وثائق OpenAI السكلز المستقلة تشتغل بتطبيق الكمبيوتر وCodex، وعلى الويب والموبايل تحتاج تحزيمها كـPlugin. إذا ما يظهر عندك خيار السكلز، استخدم **طريقة اللصق** بالأسفل.
+**ChatGPT / Codex:** السكل بصيغة Agent Skills المفتوحة (نفس المجلد). نزّل **[haider-marketing-agency.zip](https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill/raw/main/haider-marketing-agency.zip)** وفك الضغط، وانسخ المجلد `haider-marketing-agency` إلى مجلد السكلز: بتطبيق ChatGPT للكمبيوتر أو Codex (`.agents/skills`). حسب وثائق OpenAI السكلز المستقلة تشتغل بتطبيق الكمبيوتر وCodex، وعلى الويب والموبايل تحتاج تحزيمها كـPlugin. إذا ما يظهر عندك خيار السكلز، استخدم **طريقة اللصق** بالأسفل.
 
 **أي منصة بدون سكلز (ChatGPT Project أو Custom GPT أو Claude Project):** افتح `universal/PROJECT-INSTRUCTIONS.md` والصقه بتعليمات المشروع، وارفع `SKILL.md` والملفات اللي داخل `references/` كملفات معرفة. نفس القائمة ونفس النظام.
 
@@ -58,3 +58,9 @@ A Claude skill that works as a full creative team (edits, hooks, scripts, voiceo
 - 16 خط جديد (OFL) داخل assets/fonts.
 - أقسام جديدة بنماذج تتحرك: خلفيات (24)، نصوص (15)، انتقالات (14)، مؤثرات (16)، ستوري بورد (8)، مونتاج (8)، ألوان لقطة (8)، زجاج كسطح (4).
 - lens.py: apply_glass / text_mask / rrect_mask / morph_masks.
+
+
+## v5.1 — الزجاج الحي + ChatGPT
+- زر **«جرّب الزجاج الحي»** بصفحة الهوية (قسم الزجاج كسطح) يفتح عدسة WebGL تفاعلية بخمسة أشكال: كبسولة، نافذة، كرة، كلمة (تكتب أي كلمة)، ومورف. الملف نفسه: `assets/glass/lens-webgl.html`.
+- البطاقة تنتهي بكتلة **FILES** فيها روابط الخطوط والنقاط والملف المضغوط ومحرك الزجاج (`lens.py`)، حتى أي شخص ينسخ البطاقة ويلصقها بـChatGPT يحصل على نفس ملفاتي. إذا ما يفتح الروابط يرفع `haider-marketing-agency.zip` من هذا المستودع.
+- ملاحظة صادقة: تركيب الفيديو بالزجاج (`lens.py`) يحتاج بيئة تشغّل Python وOpenCV. بدونها يعطيك ChatGPT الخطة والصفحة بس.

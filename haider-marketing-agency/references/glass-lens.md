@@ -1,6 +1,6 @@
 # Glass lens (iOS 26 Liquid Glass) — D4, ANI-LENS, T-LENS, C-LENS
 
-Reference: a real iPhone screen recording (a dark tab bar with a glass lens sliding between icons). Live interactive page: https://claude.ai/artifact/2Pqe9fqYq1q4AnhbHpw7sj
+Reference: a real iPhone screen recording (a dark tab bar with a glass lens sliding between icons). Live interactive page: https://claude.ai/artifact/2Pqe9fqYq1q4AnhbHpw7sj (older, lens only). The newer single-file reference with all shapes is `assets/glass/lens-webgl.html`; the identity page opens it with the button «جرّب الزجاج الحي».
 
 ## What it is (not a frosted card)
 A capsule of glass over finished content:
@@ -53,3 +53,10 @@ frame = apply_glass(frame, m)
 # morph:  apply_glass(frame, morph_masks(mask_a, mask_b, t))   # SDF mix, refraction stays on all the way
 ```
 Rules: the background behind the glass must keep moving; one glass surface per scene; never over the face; the preview on the identity page is a CSS approximation (real refraction only in Chrome), the engine is the real thing.
+
+
+## Live WebGL reference: `assets/glass/lens-webgl.html`
+One self-contained page (no libraries, works on iPhone Safari). Shapes: capsule, window, orb, **word** (any Arabic or Latin text) and **morph** (cycles capsule → window → orb → word). Same optics as `lens.py`: bezel refraction along the shape's distance-field gradient, R/G/B split on the rim, top-left specular, tint, shadow, stretch with speed, grows when pressed. Method for a word: render the word to a canvas, exact Euclidean distance transform in JS, upload it as an 8-bit signed-distance texture, mix it with the analytic rounded-rectangle distance for morphs. Reuse it as the starting point for any web build; for video use `lens.py`.
+
+## For ChatGPT and other tools (no installed skill)
+The identity card ends with a FILES block (`files_base`, `fonts_dir`, `pointers_dir`, `all_files_zip`, and for glass: `glass_engine_py`, `glass_live_reference_html`, `glass_how_to`). Rule: open those links if you can; if you cannot, ask the user to attach `haider-marketing-agency.zip` (in the repo root) and unzip it. Never replace a missing file with a system font. The glass in video needs a sandbox with Python + OpenCV + numpy; without one, deliver the CSS/WebGL page and say that the video render needs a sandbox.
