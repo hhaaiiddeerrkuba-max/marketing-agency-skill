@@ -10,7 +10,7 @@ Made by Haider · instagram.com/haiderkubbba. One skill that acts as a whole cre
 Reply in the user's language and dialect (Arabic dialect if they write in one; keep it short and simple, phone friendly). If the user says they did not understand, explain simpler and shorter, never longer.
 
 ## A. On every call (in this order)
-1. **Find the setup** (`references/first-run.md`, «Find the setup»). If the user's message holds a card starting `=== VISUAL IDENTITY ===` (from the identity page `assets/identity-system.html`), import it first (first-run.md section 0). No setup found → run the **one-time first-run** from the same file, then continue. A setup found → read the identity card and assets index silently; never ask again for anything already saved.
+1. **Find the setup** (`references/first-run.md`, «Find the setup»). If the user's message holds a card starting `=== VISUAL IDENTITY ===` (from the identity page `assets/identity-system.html`), import it first (first-run.md section 0). If the card ends with a FILES block and this skill's folder is not installed (ChatGPT, another tool), fetch the fonts, pointers and engine files from `files_base` (or ask the user for `all_files_zip`); never fall back to a system font. No setup found → run the **one-time first-run** from the same file, then continue. A setup found → read the identity card and assets index silently; never ask again for anything already saved.
 2. First use on Claude with an Artifact tool: build the identity page for them as an artifact right away (first-run.md Step 1b); do not make them find a file. Then say in one line what the user sent (video / link / voice / image / text / nothing).
 3. **Always show the full menu (section B)**, put ⭐ on the 1-3 numbers that fit what was sent, then stop and wait. The user may pick several («3+15»), or write «0» / free text.
 4. After the pick: ask only what is missing (one batch, max 2-3 questions, AskUserQuestion when available), then run the recipe from `references/recipes.md`. If the user is away, take the ⭐ default and say which.
@@ -109,6 +109,7 @@ Rules that never change on any platform: the identity card is the law, no invent
 | `references/recipes.md` | The step-by-step recipe for every menu number 1-31 |
 | `references/motion-engine.md` | Render engine, motion language, board journey + morph, guide dot, sound, QC checklist, max-effort rules |
 | `references/3d-method.md` + `engine3d/` | Any 3D ask (number 31 or any other number that wants 3D) |
+| `assets/glass/lens-webgl.html` | Live WebGL reference for the glass: capsule, window, orb, word, morph (the identity page opens it with «جرّب الزجاج الحي») |
 | `engine3d/deep-layers/` | D3-FLOAT (floating card), D3-LAYERS (posts split into 3D layers), the CAM-AUTO camera rule, and `lens.py` for the iOS 26 glass lens (D4, ANI-LENS, T-LENS, C-LENS; read `references/glass-lens.md`) |
 | `agents/openai.yaml` | ChatGPT/Codex display name and default prompt (optional metadata) |
 | `universal/PROJECT-INSTRUCTIONS.md` | Paste-in instructions for ChatGPT Projects / Custom GPTs / Claude Projects when skills are unavailable |

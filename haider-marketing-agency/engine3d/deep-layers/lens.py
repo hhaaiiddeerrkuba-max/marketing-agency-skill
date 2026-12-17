@@ -16,6 +16,11 @@ Pure numpy + OpenCV (no GPU). The lens only touches a small region, so it is che
 
 All sizes are in pixels of a 393 px wide phone screen and scale automatically with `s = W / 393`.
 Run `python3 lens.py demo out.mp4` for a tab-bar demo (needs ffmpeg and the bundled fonts).
+
+GLASS SURFACE (GL-TEXT / GL-WINDOW / GL-3D / GL-MORPH): same optics on any shape.
+    from lens import text_mask, rrect_mask, morph_masks, apply_glass
+    m = text_mask(W, H, "موشن", font_path, 220, W/2, H/2)      # or rrect_mask(...) or the alpha of a 3D render
+    frame = apply_glass(frame, m)                                # morph: apply_glass(frame, morph_masks(a, b, t))
 """
 import math, os, subprocess, sys
 import numpy as np
@@ -75,6 +80,97 @@ def apply_lens(img, cx, cy, w, h, s=None, refr=26, bezel=22, disp=0.16, mag=1.14
     res = img.copy()
     res[y0:y1, x0:x1] = np.clip(out, 0, 255).astype(np.uint8)
     return res
+
+
+# ---------------------------------------------------------------------------
+# GLASS AS A SURFACE (identity codes GL-TEXT, GL-WINDOW, GL-3D, GL-MORPH)
+# The glass takes the shape of a mask: a word, a window/card, the silhouette of a 3D object,
+# or a morph between shapes. Same optics as the lens, driven by a signed distance field.
+# ---------------------------------------------------------------------------
+def rrect_mask(W, H, cx, cy, w, h, r):
+    """uint8 mask (255 inside) of a rounded rectangle."""
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    return ((_sdf(gx - cx, gy - cy, w / 2, h / 2, min(r, w / 2, h / 2)) <= 0) * 255).astype(np.uint8)
+
+
+def text_mask(W, H, text, font_path, size, cx, cy, rtl=True):
+    """uint8 mask of a whole word/line (Arabic RTL via RAQM; never split letters)."""
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        f = ImageFont.truetype(font_path, size, layout_engine=ImageFont.Layout.RAQM)
+    except Exception:
+        f = ImageFont.truetype(font_path, size)
+    im = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(im)
+    kw = {"direction": "rtl"} if rtl else {}
+    try:
+        bb = d.textbbox((0, 0), text, font=f, **kw)
+    except Exception:
+        bb = d.textbbox((0, 0), text, font=f)
+        kw = {}
+    d.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), text, font=f, fill=255, **kw)
+    return np.array(im)
+
+
+def mask_sdf(mask):
+    """Signed distance field (pixels): negative inside the shape, positive outside."""
+    m = (mask > 127).astype(np.uint8)
+    out = cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
+    inn = cv2.distanceTransform(m, cv2.DIST_L2, 5)
+    return (out - inn).astype(np.float32)
+
+
+def morph_masks(a, b, t):
+    """Morph shape a into shape b (t 0..1): linear mix of the two SDFs. Returns an SDF."""
+    t = t * t * (3 - 2 * t)
+    sa = a if a.dtype == np.float32 else mask_sdf(a)
+    sb = b if b.dtype == np.float32 else mask_sdf(b)
+    return sa * (1 - t) + sb * t
+
+
+def apply_glass(img, shape, s=None, refr=22, bezel=18, disp=0.12, mag=1.0, spec=1.0, tint=0.07,
+                blur=1.2, shadow=0.45):
+    """Glass surface in the shape of `shape` (uint8 mask or float SDF from morph_masks).
+    Convex bezel bends what is behind it, flat middle only blurs a little, thin specular rim, soft shadow."""
+    H, W = img.shape[:2]
+    if s is None:
+        s = W / 393.0
+    d = shape if shape.dtype == np.float32 else mask_sdf(shape)
+    if shape.shape[:2] != (H, W):
+        d = cv2.resize(d, (W, H))
+    refr, bezel = refr * s, bezel * s
+    ds = cv2.GaussianBlur(d, (0, 0), 1.2 * s)
+    nx = cv2.Sobel(ds, cv2.CV_32F, 1, 0, ksize=3)
+    ny = cv2.Sobel(ds, cv2.CV_32F, 0, 1, ksize=3)
+    nl = np.sqrt(nx * nx + ny * ny) + 1e-5
+    nx, ny = nx / nl, ny / nl
+    depth = np.maximum(-ds, 0)
+    t = np.clip(depth / bezel, 0, 1)
+    hh = 1 - np.sqrt(np.maximum(1 - (1 - t) ** 2, 0))
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    bx, by = gx, gy
+    if mag != 1.0:
+        ys, xs = np.where(d < 0)
+        if len(xs):
+            ccx, ccy = xs.mean(), ys.mean()
+            bx, by = ccx + (gx - ccx) / mag, ccy + (gy - ccy) / mag
+    src = cv2.GaussianBlur(img, (0, 0), blur * s) if blur else img
+    chans = []
+    for ch, k in ((0, 1 - disp), (1, 1.0), (2, 1 + disp)):
+        mx = (bx - nx * hh * refr * k).astype(np.float32)
+        my = (by - ny * hh * refr * k).astype(np.float32)
+        chans.append(cv2.remap(src[:, :, ch], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))
+    col = np.stack(chans, -1).astype(np.float32)
+    col = col * (1 - tint) + 255 * tint
+    rim = np.exp(-(depth / (1.7 * s)) ** 2)
+    lt = nx * -0.55 + ny * -0.85
+    sp = rim * (np.maximum(lt, 0) ** 1.6 + 0.55 * np.maximum(-lt, 0) ** 1.6) * spec
+    col += 255 * sp[..., None]
+    inner = np.clip(0.5 - ds, 0, 1)[..., None]
+    sh = (np.exp(-np.maximum(ds, 0) / (12 * s)) * shadow)[..., None] * (1 - inner)
+    base = img.astype(np.float32)
+    out = (base * (1 - sh)) * (1 - inner) + col * inner
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 class LensMotion:
