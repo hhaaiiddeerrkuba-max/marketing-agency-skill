@@ -10,12 +10,11 @@ Made by Haider · instagram.com/haiderkubbba. One skill that acts as a whole cre
 Reply in the user's language and dialect (Arabic dialect if they write in one; keep it short and simple, phone friendly). If the user says they did not understand, explain simpler and shorter, never longer.
 
 ## Links (always the newest identity page)
-- Identity page, open to anyone: https://hhaaiiddeerrkuba-max.github.io/marketing-agency-skill/identity/
-- Same page inside Claude: https://claude.ai/artifact/9XDmb2rxD1drSJLeKEmTvs (opens for others only if its owner shared it)
-- Same page as a file: `assets/identity-system.html` (works offline in any browser)
+- Identity page: `assets/identity-system.html` in this skill (complete by itself, works offline in any browser)
+- The maker's own copy: https://claude.ai/artifact/9XDmb2rxD1drSJLeKEmTvs (opens for others only if its owner shared it)
 - Skill and updates: https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill
 
-With an Artifact tool, publish the file as the user's own private artifact (it works from the first message); add the first link under it as a spare. Without that tool, give the first link; if it does not open, send the file.
+Give the page this way: with an Artifact tool, publish the file as the user's own private artifact. If that is missing or fails, send the file itself. If neither works, ask the five choices in the chat (work, colours, font, shape, motion) and write the card yourself. Do not give the maker's copy to anyone else.
 
 ## Start phrase
 «ابدأ وكالة التسويق», «استخدم وكالة التسويق», "start marketing agency", or the skill picked with no request → follow `references/first-run.md`, section 1c: a saved identity → one line naming it and «شنو تريد نسوي؟»; no identity → build their identity page in that same first reply, without asking permission and without the menu.
