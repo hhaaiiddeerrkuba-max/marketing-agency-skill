@@ -13,17 +13,25 @@ Rendering (video, 3D, image files) needs a shell or code-interpreter sandbox wit
 - Presets (names in `identity-system.md`): CAM-PUSH, CAM-GLIDE, CAM-MATCHZOOM, CAM-PARALLAX, CAM-PUNCH, CAM-HOLD; ANI-SPRING, FLOW, PHYSICS, STAGGER, BLURIN, MORPH, BREATHE, TRAIL. Name them in storyboards.
 - Footage cutting: word-timed transcript; EDL on word boundaries with 60-80 ms padding and 10-20 ms crossfades; remove dead start/end, false starts (keep the last take), fillers only if the meaning is identical; pauses >0.30 s → 0.12-0.18 s; hide jump cuts with zoom alternation (1.00/1.12/1.00/1.18) or a graphic; a visual change every 3-5 s. Phone .mov may be rotated: probe it.
 - Face-safe: track the face (tripod: one generous box checked on ~16 frames; moving head: skin mask + keyframes); register every caption/card box per frame; deliver only with 0 overlap frames. Cards sliding toward a face use ease-out, not spring overshoot.
-- **3D:** any 3D ask uses the ready engine (`3d-method.md`, `engine3d/`). Never rebuild a 3D renderer from scratch.
+- **3D:** any 3D ask uses a ready engine (`3d-method.md`, `engine3d/`, `engine3d/deep-layers/`, `engine3d/clay/`). Never rebuild a 3D renderer from scratch.
 - Character rig: parts on real joints, planted feet, elbow by foreshortening, nod on stressed words, shake on negation, idle breathing; mouth shapes checked at 4× before render; no AI video for the character.
 
 ## D1. Board journey + free morph (default for motion videos)
 - **Big board, close camera.** Every phrase (split by meaning, 2-6 words) is written at its own spot on a large board. Stops go in all directions about 900-1100 board px apart, with the angle changing each stop (never a straight line, never a fixed screen spot).
-- **Camera:** zoom ~1.18 at a phrase, easing out to ~1.05 while travelling; banks 2-5° into turns. It holds on each phrase with a slow drift (~70 px toward the next stop) and travels only in the last ~0.3-0.36 s on a Catmull-Rom curve, landing on the first word of the next phrase (arrive ~0.04 s after its start). Background blobs move with parallax 0.35; a thin thread draws the travelled path.
+- **Camera:** zoom ~1.18 at a phrase, easing out to ~1.05 while travelling; banks 2-5° into turns. It holds on each phrase with a slow drift (~70 px toward the next stop) and travels only in the last ~0.3-0.36 s on a Catmull-Rom curve, landing on the first word of the next phrase (arrive ~0.04 s after its start). Camera centre = phrase centre + 0.42 × the object offset, so the words and the object are both framed. Background blobs move with parallax 0.35; a thin thread draws the travelled path.
 - **Words on the board:** word-by-word spring reveal on the spoken time, current word in the accent colour, slight tilt per phrase (±2-4°). Only the previous phrase stays faintly (30%, fading in 0.8 s).
 - **Free morph object.** ONE object never cuts: it flies to every new phrase (start 0.42 s before it) on an arc that bends away from the words being read, leaning and stretching with speed (+12% at mid-flight). It morphs on key words: word ↔ circle / square / photo frame / avatar circle / next word, colours blending. Morph = liquid field mix: blur both masks with σ = 24·sin(πp), mix with eased p, threshold with smoothstep half-width w = 0.025 + 0.475(1−sin πp)^6, duration ~0.42 s starting 0.32 s before the word. Photos fill the shape only after it settles and fade before the next morph.
 - **Morph style rule.** The SAME object transforms; it never exits and a new one never enters: chart → circle → rounded square → photo frame → mic → pointer → back. One object id for the whole sequence, area within 0.8-1.25× between states; data points travel to their new place; colours blend; the middle frame of a morph shows a real in-between shape, never a cross-fade; in 3D the flat object tilts, gets thickness by stacking slices, then becomes a box/sphere/card through the 3D engine with no cut.
 - **Face rule:** photo states sit farther from the words (offset ~440-500) and fly on the arc away from them; QC must show 0 overlap frames.
 - **HUD stays readable:** only small fixed elements (a checklist row at the top, a slim waveform at the bottom); everything else lives on the board.
+
+## D1b. Direction layer (automatic for every motion number)
+Applies to every number that makes motion (2, 10, 11, 15, 19, 25, 28, 31): do not ask, do not wait for the user to mention it. In the storyboard (20) add a line per beat naming the rules used. Card lines `motion_principles`, `lighting`, `sound_plan`, `narrative_structure`, `call_to_action` or `hud` override these defaults. A reference gives structure and look only, never its text, footage, music, logo or numbers.
+- **Rules to apply and name:** ease in/out (never linear), wind-up before a big move, follow-through after the stop, overshoot then settle, arcs, weight and impact, one focused light that moves with the subject. Pick only what each beat needs.
+- **Method-teaching videos:** a problem the viewer already feels (first 2 s) → one claim → the mechanism shown as a picture → one rule per beat, each building on the last → one sentence that sums it up → one CTA.
+- **Tracks HUD (optional):** a small fixed block at the bottom with 3-4 tracks (movement, light, camera, sound); each fills when its rule is spoken; low contrast, inside the safe zone.
+- **CTA:** one ask only. A keyword typed letter by letter into a message field (soft key ticks), the send button pulses on the last letter, then 1.5 s on a calm end card with the account handle.
+- **QC addition (F):** no linear motion, every big move has a wind-up and a settle, one CTA only, any number on screen comes from a real dated source.
 
 ## D2. Guide dot (fast, interactive, free)
 - **Wander, then dash.** Between hits it wanders around the morph object on a smooth changing orbit (radius ~250±60, about 1.9 rad/s). It leaves 0.24 s before each hit and dashes there; it taps the first word of every phrase and every morph; after a hit it springs back out in ~0.28 s.
@@ -38,6 +46,15 @@ Rendering (video, 3D, image files) needs a shell or code-interpreter sandbox wit
 - **Whooshes stay quiet:** morph whooshes about 25 dB under the voice, other SFX about 15-20 dB under, all sidechain-ducked by the voice; measure it.
 - Voice chain: highpass 80-90 Hz, light `afftdn`, de-ess (cuts ~3.5 and 6.5 kHz), gentle compression (~2:1), small presence lift; music ~11-12 dB under speech and ducked.
 - Master: alimiter ~0.89 then two-pass loudnorm to about −14 LUFS, true peak about −1.5 dB; verify with `ebur128`; audio length = video length.
+
+## E2. Free sound-effect sources (when the user wants ready sounds)
+Default stays composed-in-code (E). If the user sells anything, every file must allow commercial use. Re-read the licence on each download page before use; licences change.
+- **CC0 starters on Freesound (re-check each licence):** whoosh 351256, 427823, 60007, 423798, 632763, 425700 · pop 319107, 506546, 221091, 97978 · click or tick 384187, 528561, 683048, 538236.
+- **Safe (commercial use, no credit needed):** Mixkit sound effects (mixkit.co/free-sound-effects; sound effects only, Mixkit video can be restricted), Pixabay sound effects (pixabay.com/sound-effects), Freesound.org filtered to **Creative Commons 0 only** (never CC BY or CC BY-NC), Sonniss GDC bundles (not for AI training).
+- **Avoid:** Zapsplat free tier (credit required), any CC BY-NC file, YouTube Audio Library (YouTube-only terms).
+- **Event → sound:** camera travel → soft air sweep; whip pan → short fast whoosh + flash; guide-dot dash → tiny swish ≤0.15 s; dot hit on a word → pop or tick; morph → liquid bloop or soft whoosh; impact punch → low thud; counter → tick; typing → key clicks; reveal → short shimmer; done → soft chime.
+- **Use rules:** keep the E levels (morph whoosh about 25 dB under the voice, other SFX 15-20 dB under, sidechain-ducked); trim, normalise, place on the exact frame.
+- **Getting the files:** the cloud workspace usually cannot download from these sites. Ask the user to download them and attach them, and write source + licence per file in `sfx/LICENSES.md`. Never claim a ready file was used unless it was attached; no files → compose in code.
 
 ## F. QC and delivery (every video)
 1. Contact sheet of every beat (start, peak, end of each event) and full-size crops of every text line; look at all of them before the full render; fix, then render.

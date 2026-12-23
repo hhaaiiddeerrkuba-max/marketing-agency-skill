@@ -1,0 +1,12 @@
+{
+  "name": "haider-agency",
+  "description": "وكالة التسويق: ريلز، هوكات، سكربتات، بوستات، إعلانات وموشن بهويتك",
+  "owner": { "name": "Haider", "url": "https://www.instagram.com/haiderkubbba/" },
+  "plugins": [
+    {
+      "name": "haider-marketing-agency",
+      "source": "./plugin",
+      "description": "Marketing and design studio in your own visual identity. وكالة تسويق كاملة بهويتك. بعد التثبيت اكتب: ابدأ وكالة التسويق"
+    }
+  ]
+}

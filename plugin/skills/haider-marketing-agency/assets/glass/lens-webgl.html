@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الزجاج السائل — عدسة ونافذة وكلمة ومورف (iOS 26)</title>
+<meta name="claude:search" content="زجاج سائل تفاعلي مثل iOS 26: عدسة التبويب، نافذة زجاجية، كرة، وكلمة عربية من زجاج، وتحول مورف بين الأشكال. تسحبه فوق المحتوى فيكبّر ويكسر الضوء عند الحافة بألوان قوس قزح ويتمدد مع الحركة. WebGL يشتغل بسفاري. Liquid Glass lens, window, word, morph.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;src:local("IBM Plex Sans Arabic Bold"),url("../fonts/IBMPlexSansArabic-Bold.ttf")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;src:local("IBM Plex Sans Arabic"),url("../fonts/IBMPlexSansArabic-Regular.ttf")}
+:root{--bg:#050506}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#sc,#mk{display:none}
+#tag{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:12px;font-size:11px;opacity:.55;pointer-events:none}
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#panel{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 54px);width:min(310px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;padding:14px 16px;border-radius:22px;background:rgba(30,30,34,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);display:none;z-index:5}
+#panel.on{display:block}
+.row{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.row output{text-align:left;opacity:.85;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#fff}
+.lab{font-size:12px;opacity:.7;margin:10px 0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{flex:1 1 auto;background:rgba(255,255,255,.14);border:0;color:#fff;padding:8px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.btn.on{background:#fff;color:#111}
+#word{width:100%;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px;margin-top:4px}
+#nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="sc"></canvas>
+<canvas id="mk"></canvas>
+<div id="tag">نموذج · اسحب الزجاج</div>
+<button id="gear" aria-label="إعدادات">⚙︎</button>
+<div id="panel">
+  <div class="lab">الشكل</div>
+  <div class="btns" id="shapes">
+    <button class="btn on" data-m="pill">كبسولة</button>
+    <button class="btn" data-m="window">نافذة</button>
+    <button class="btn" data-m="orb">كرة</button>
+    <button class="btn" data-m="word">كلمة</button>
+    <button class="btn" data-m="morph">مورف</button>
+  </div>
+  <input id="word" type="text" value="موشن" maxlength="14" aria-label="الكلمة">
+  <div class="row"><span>الانكسار</span><input id="refr" type="range" min="0" max="60" step="1" value="26"><output></output></div>
+  <div class="row"><span>عرض الحافة</span><input id="bezel" type="range" min="6" max="40" step="1" value="22"><output></output></div>
+  <div class="row"><span>ألوان الحافة</span><input id="disp" type="range" min="0" max="0.4" step="0.01" value="0.16"><output></output></div>
+  <div class="row"><span>التكبير</span><input id="mag" type="range" min="1" max="1.6" step="0.01" value="1.14"><output></output></div>
+  <div class="row"><span>اللمعة</span><input id="spec" type="range" min="0" max="2" step="0.05" value="1"><output></output></div>
+  <div class="row"><span>الصبغة</span><input id="tint" type="range" min="0" max="0.3" step="0.01" value="0.07"><output></output></div>
+  <div class="lab">الخلفية</div>
+  <div class="btns" id="scenes"><button class="btn on" data-s="0">محادثات</button><button class="btn" data-s="1">ألوان</button></div>
+  <div class="btns" style="margin-top:10px"><button class="btn" id="copy">نسخ الإعدادات</button></div>
+</div>
+<div id="nogl">المتصفح ما يدعم WebGL، فما تقدر تشوف الزجاج هنا.</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const gl = $('gl').getContext('webgl', {antialias: false, alpha: false});
+  if (!gl) { $('nogl').style.display = 'flex'; return; }
+  const sc = $('sc'), c2 = sc.getContext('2d'), mk = $('mk'), cm = mk.getContext('2d', {willReadFrequently: true});
+  const P = {refr: 26, bezel: 22, disp: 0.16, mag: 1.14, spec: 1, tint: 0.07};
+  let scene = 0, W = 0, H = 0, DPR = 1, dirty = true, active = 3, mode = 'pill';
+  const RANGE = 44;                       // SDF range in CSS px (must be > 40 so the early exit works)
+
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;
+uniform sampler2D T;uniform sampler2D S;uniform vec2 R;uniform vec4 L;uniform vec4 Q;uniform vec4 Z;uniform vec4 X;
+float sd(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+vec3 tx(vec2 s){return texture2D(T,vec2(s.x,s.y)/R).rgb;}
+float D(vec2 p){
+  float a=sd(p,L.zw*.5,min(L.z,L.w)*.5*Z.w);
+  if(X.x<=.001)return a;
+  float t=(texture2D(S,p/X.yz+.5).r-.5)*2.*X.w;
+  return mix(a,t,X.x);
+}
+void main(){
+  vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+  vec3 base=tx(f);
+  vec2 c=L.xy;
+  vec2 p=f-c;
+  float d=D(p);
+  if(d>Z.x*40.){gl_FragColor=vec4(base,1.);return;}
+  float e=1.5*Z.x;
+  vec2 n=normalize(vec2(D(p+vec2(e,0.))-D(p-vec2(e,0.)),D(p+vec2(0.,e))-D(p-vec2(0.,e)))+1e-5);
+  float depth=max(-d,0.);
+  float bz=Q.y;
+  float t=clamp(depth/bz,0.,1.);
+  float h=1.-sqrt(max(1.-(1.-t)*(1.-t),0.));
+  vec2 s0=c+p/Q.w;
+  vec2 dr=n*h*Q.x;
+  vec3 col;
+  col.r=tx(s0+dr*(1.+Q.z)).r;
+  col.g=tx(s0+dr).g;
+  col.b=tx(s0+dr*(1.-Q.z)).b;
+  col=mix(col,vec3(1.),Z.z);
+  float rim=exp(-pow(depth/(1.7*Z.x),2.));
+  float lt=dot(n,normalize(vec2(-.55,-.85)));
+  float sp=rim*(pow(max(lt,0.),1.6)+.55*pow(max(-lt,0.),1.6))*Z.y;
+  col+=vec3(sp);
+  float inner=clamp(.5-d,0.,1.);
+  float sh=exp(-max(d,0.)/(14.*Z.x))*.5*(1.-inner);
+  vec3 outc=base*(1.-sh);
+  gl_FragColor=vec4(mix(outc,col,inner),1.);
+}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const uR = U('R'), uL = U('L'), uQ = U('Q'), uZ = U('Z'), uX = U('X');
+  gl.uniform1i(U('T'), 0); gl.uniform1i(U('S'), 1);
+  const mkTex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  const tex = mkTex(0), texS = mkTex(1);
+
+  // ---- word mask -> signed distance texture (exact Euclidean distance transform) ----
+  const INF = 1e20;
+  function edt1(f, n, d, v, z) {
+    let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1; q < n; q++) {
+      let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+      k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+    }
+    k = 0;
+    for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; }
+  }
+  function edt(grid, w, h) {                       // grid: 0 where the feature is, INF elsewhere -> squared distance to the feature
+    const n = Math.max(w, h), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+    for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) f[y] = grid[y * w + x]; edt1(f, h, d, v, z); for (let y = 0; y < h; y++) grid[y * w + x] = d[y]; }
+    for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) f[x] = grid[y * w + x]; edt1(f, w, d, v, z); for (let x = 0; x < w; x++) grid[y * w + x] = d[x]; }
+  }
+  const WORD = {w: 200, h: 100};                   // CSS px size of the word texture
+  function buildWord(text) {
+    const SS = 2, fs = 104, pad = RANGE + 6;
+    const font = '700 ' + fs * SS + 'px "IBM Plex Sans Arabic", sans-serif';
+    cm.font = font; cm.direction = 'rtl';
+    const tw = Math.ceil(cm.measureText(text || ' ').width / SS);
+    const cw = Math.max(80, tw + pad * 2), ch = Math.ceil(fs * 1.5 + pad * 2);
+    mk.width = cw * SS; mk.height = ch * SS;
+    cm.font = font; cm.direction = 'rtl'; cm.textAlign = 'center'; cm.textBaseline = 'middle';
+    cm.clearRect(0, 0, mk.width, mk.height); cm.fillStyle = '#fff';
+    cm.fillText(text || ' ', mk.width / 2, mk.height / 2 + fs * 0.06 * SS);
+    const w = mk.width, h = mk.height, im = cm.getImageData(0, 0, w, h).data;
+    const gOut = new Float64Array(w * h), gIn = new Float64Array(w * h);
+    for (let i = 0; i < w * h; i++) { const on = im[i * 4 + 3] > 127; gOut[i] = on ? 0 : INF; gIn[i] = on ? INF : 0; }
+    edt(gOut, w, h); edt(gIn, w, h);
+    const sdf = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) sdf[i] = (Math.sqrt(gOut[i]) - Math.sqrt(gIn[i])) / SS;   // >0 outside, <0 inside, CSS px
+    for (let pass = 0; pass < 2; pass++) {          // light blur: hides 8-bit steps in the normal
+      const o = new Float32Array(w * h);
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { let s = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) s += sdf[(y + j) * w + x + i]; o[y * w + x] = s / 9; }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x === 0 || y === 0 || x === w - 1 || y === h - 1) o[y * w + x] = sdf[y * w + x];
+      sdf.set(o);
+    }
+    const bytes = new Uint8Array(w * h * 4);
+    for (let i = 0; i < w * h; i++) { const v = Math.max(0, Math.min(1, sdf[i] / RANGE * .5 + .5)); const b = Math.round(v * 255); bytes[i * 4] = b; bytes[i * 4 + 1] = b; bytes[i * 4 + 2] = b; bytes[i * 4 + 3] = 255; }
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texS);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+    WORD.w = w / SS; WORD.h = h / SS; WORD.tw = tw; WORD.th = fs * 1.05;
+    dirty = true;
+  }
+
+  const TABS = ['التحديثات', 'المكالمات', 'المجتمعات', 'المحادثات', 'أنت'];
+  const BH = 74;
+  const barY = () => H - BH - 18;
+  const tabX = i => { const m = 14, w = W - m * 2; return m + w * (0.1 + 0.2 * i); };
+  const L = {x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, drag: false, press: 0};
+  const home = i => { L.tx = tabX(i); L.ty = barY() + 34; };
+  const centre = () => { L.tx = W / 2; L.ty = H * 0.4; };
+
+  // shape tween: size (CSS px), corner fraction, mix toward the word texture, bezel factor, magnification boost
+  const SH = {w: 84, h: 66, rad: .98, M: 0, bz: 1, mg: 0};
+  const SHAPES = {
+    pill:   () => ({w: 84, h: 66, rad: .98, M: 0, bz: 1, mg: 0}),
+    window: () => ({w: Math.min(W - 40, 230), h: 142, rad: .24, M: 0, bz: 1, mg: -0.04}),
+    orb:    () => ({w: 112, h: 112, rad: 1, M: 0, bz: 1.9, mg: 0.1}),
+    word:   () => ({w: WORD.tw + 30, h: WORD.th + 20, rad: .3, M: 1, bz: .5, mg: 0})
+  };
+  const ORDER = ['pill', 'window', 'orb', 'word'];
+  let morphT0 = 0;
+  const target = now => {
+    if (mode !== 'morph') return SHAPES[mode]();
+    const i = Math.max(0, Math.floor((now - morphT0) / 1900)) % ORDER.length;
+    return SHAPES[ORDER[i]]();
+  };
+
+  const rr = (x, y, w, h, r) => { c2.beginPath(); if (c2.roundRect) c2.roundRect(x, y, w, h, r); else c2.rect(x, y, w, h); };
+  const NAMES = ['جهة اتصال نموذج ١', 'جهة اتصال نموذج ٢', 'مجموعة نموذج', 'جهة اتصال نموذج ٣', 'مجموعة نموذج ٢', 'جهة اتصال نموذج ٤', 'جهة اتصال نموذج ٥', 'مجموعة نموذج ٣'];
+  const COLS = ['#2d7d6f', '#a05a2c', '#5b4bff', '#c2397f', '#2a8cff', '#7a8a1f', '#d06a2a', '#1f9d55'];
+  function icon(i, x, y, on) {
+    c2.save(); c2.translate(x, y); c2.lineWidth = 2.3; c2.lineCap = 'round'; c2.lineJoin = 'round';
+    const col = on ? '#fff' : '#9a9aa0'; c2.strokeStyle = col; c2.fillStyle = col;
+    const ci = (a, b, r) => { c2.beginPath(); c2.arc(a, b, r, 0, 7); };
+    if (i === 0) { ci(0, 0, 12); c2.stroke(); ci(0, 0, 5.5); c2.stroke(); }
+    if (i === 1) { c2.lineWidth = 4.4; c2.beginPath(); c2.arc(0, 4, 11, Math.PI * 1.1, Math.PI * 1.9); c2.stroke(); }
+    if (i === 2) { ci(0, -7, 4.5); c2.stroke(); ci(-11, -3, 3.6); c2.stroke(); ci(11, -3, 3.6); c2.stroke(); c2.beginPath(); c2.arc(0, 12, 10, Math.PI * 1.15, Math.PI * 1.85); c2.stroke(); }
+    if (i === 3) { rr(-14, -11, 22, 17, 8); c2.stroke(); rr(-6, -4, 22, 17, 8); if (on) c2.fill(); c2.stroke(); }
+    if (i === 4) { ci(0, 0, 13); c2.stroke(); ci(0, -3, 3.4); c2.fill(); c2.beginPath(); c2.arc(0, 9, 6.5, Math.PI * 1.15, Math.PI * 1.85); c2.stroke(); }
+    c2.restore();
+  }
+  function drawScene(now) {
+    c2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // the content behind the glass keeps moving a little, so the refraction is always visible
+    const drift = Math.sin(now / 1400) * 10;
+    if (scene === 0) {
+      c2.fillStyle = '#0a0a0c'; c2.fillRect(0, 0, W, H);
+      c2.fillStyle = '#fff'; c2.font = '700 30px "IBM Plex Sans Arabic"'; c2.textAlign = 'right'; c2.fillText('المحادثات', W - 18, 118);
+      let cx = W - 18;
+      ['الكل', 'غير مقروءة', 'المفضلة', 'المجموعات'].forEach((t, i) => { c2.font = '600 12px "IBM Plex Sans Arabic"'; const w = c2.measureText(t).width + 26; c2.fillStyle = i ? '#1c1c1f' : '#143d2b'; rr(cx - w, 136, w, 30, 15); c2.fill(); c2.fillStyle = i ? '#b9b9bf' : '#4ade80'; c2.textAlign = 'center'; c2.fillText(t, cx - w / 2, 156); cx -= w + 8; });
+      const top = 188, rh = 76, n = Math.ceil((H - top) / rh) + 1;
+      for (let i = 0; i < n; i++) {
+        const y = top + i * rh + drift * .3, k = i % 8;
+        c2.fillStyle = COLS[k]; c2.beginPath(); c2.arc(W - 46, y + 36, 25, 0, 7); c2.fill();
+        c2.fillStyle = '#fff'; c2.font = '600 16px "IBM Plex Sans Arabic"'; c2.textAlign = 'right'; c2.fillText(NAMES[k], W - 86, y + 30);
+        c2.fillStyle = '#8a8a90'; c2.font = '400 13px "IBM Plex Sans Arabic"'; c2.fillText('رسالة نموذج للعرض فقط', W - 86, y + 54);
+        c2.textAlign = 'left'; c2.fillText('5:2' + k + ' م', 16, y + 28);
+        if (k % 3 === 0) { c2.fillStyle = '#22c55e'; c2.beginPath(); c2.arc(26, y + 52, 10, 0, 7); c2.fill(); c2.fillStyle = '#04210f'; c2.font = '700 12px "IBM Plex Sans Arabic"'; c2.textAlign = 'center'; c2.fillText(String(k + 2), 26, y + 56); }
+        c2.fillStyle = '#1b1b1e'; c2.fillRect(16, y + rh - 1, W - 100, 1);
+      }
+    } else {
+      const g = c2.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ff7a59'); g.addColorStop(.35, '#ff3d7f'); g.addColorStop(.7, '#5b4bff'); g.addColorStop(1, '#16c3ff');
+      c2.fillStyle = g; c2.fillRect(0, 0, W, H);
+      c2.fillStyle = 'rgba(255,255,255,.14)'; for (let i = -H; i < W + H; i += 34) { c2.save(); c2.translate(i + drift, 0); c2.rotate(.785); c2.fillRect(0, -H, 10, H * 3); c2.restore(); }
+      c2.fillStyle = '#ffd23f'; c2.beginPath(); c2.arc(W * .2 + drift * 2, H * .25, 90, 0, 7); c2.fill();
+      c2.fillStyle = '#3ad2ff'; c2.beginPath(); c2.arc(W * .85 - drift * 2, H * .45, 70, 0, 7); c2.fill();
+      c2.fillStyle = '#b8ff5c'; c2.beginPath(); c2.arc(W * .3 + drift, H * .62, 60, 0, 7); c2.fill();
+      c2.fillStyle = '#fff'; c2.font = '700 88px "IBM Plex Sans Arabic"'; c2.textAlign = 'center'; c2.fillText('Liquid', W / 2, H * .38); c2.fillText('Glass', W / 2, H * .38 + 96);
+    }
+    const by = barY(), m = 14;
+    c2.fillStyle = 'rgba(0,0,0,.35)'; rr(m, by + 8, W - m * 2, BH, 37); c2.fill();
+    c2.fillStyle = scene ? 'rgba(20,20,26,.78)' : '#1c1c1f'; rr(m, by, W - m * 2, BH, 37); c2.fill();
+    c2.strokeStyle = 'rgba(255,255,255,.14)'; c2.lineWidth = 1; rr(m + .5, by + .5, W - m * 2 - 1, BH - 1, 37); c2.stroke();
+    TABS.forEach((t, i) => {
+      icon(i, tabX(i), by + 29, i === active);
+      c2.font = '600 11px "IBM Plex Sans Arabic"'; c2.textAlign = 'center'; c2.fillStyle = i === active ? '#fff' : '#9a9aa0'; c2.fillText(t, tabX(i), by + 61);
+    });
+    c2.fillStyle = '#22c55e'; c2.beginPath(); c2.arc(tabX(3) + 17, by + 13, 9, 0, 7); c2.fill(); c2.fillStyle = '#04210f'; c2.font = '700 11px "IBM Plex Sans Arabic"'; c2.fillText('26', tabX(3) + 17, by + 17);
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    for (const cv of [$('gl'), sc]) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+    gl.viewport(0, 0, $('gl').width, $('gl').height);
+    if (!L.drag) { if (mode === 'pill') { home(active); L.x = L.tx; L.y = L.ty; } else { centre(); } }
+    dirty = true;
+  }
+  window.addEventListener('resize', resize);
+
+  const cvs = $('gl');
+  const pos = e => { const r = cvs.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cvs.addEventListener('pointerdown', e => { const [x, y] = pos(e); L.drag = true; L.tx = x; L.ty = y - 26; try { cvs.setPointerCapture(e.pointerId); } catch (_) {} dirty = true; });
+  cvs.addEventListener('pointermove', e => { if (!L.drag) return; const [x, y] = pos(e); L.tx = x; L.ty = y - 26; dirty = true; });
+  const up = () => {
+    if (!L.drag) return; L.drag = false;
+    if (mode === 'pill') {
+      if (L.ty > barY() - 40) { let b = 0, bd = 1e9; for (let i = 0; i < 5; i++) { const d = Math.abs(tabX(i) - L.tx); if (d < bd) { bd = d; b = i; } } active = b; home(b); }
+      else { L.tx = L.x; L.ty = L.y; }
+    }
+    dirty = true;
+  };
+  cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+
+  $('gear').onclick = () => $('panel').classList.toggle('on');
+  ['refr', 'bezel', 'disp', 'mag', 'spec', 'tint'].forEach(k => {
+    const el = $(k), o = el.parentNode.querySelector('output');
+    const f = () => { P[k] = parseFloat(el.value); o.textContent = el.value; dirty = true; };
+    el.addEventListener('input', f); f();
+  });
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { scene = +b.dataset.s; document.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); dirty = true; });
+  function setShape(m) {
+    mode = m; morphT0 = performance.now();
+    document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+    if (m === 'pill') home(active); else if (!L.drag) { centre(); }
+    dirty = true;
+  }
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setShape(b.dataset.m));
+  let wt = 0; $('word').addEventListener('input', () => { clearTimeout(wt); wt = setTimeout(() => buildWord($('word').value.trim()), 120); });
+  $('copy').onclick = () => {
+    const txt = JSON.stringify({shape: mode, word: $('word').value, ...P}, null, 1);
+    try { navigator.clipboard.writeText(txt); $('copy').textContent = 'اننسخت'; setTimeout(() => $('copy').textContent = 'نسخ الإعدادات', 1200); } catch (_) {}
+  };
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.033); last = now;
+    const k = L.drag ? 900 : 230, cd = 2 * Math.sqrt(k) * (L.drag ? .8 : .5);
+    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n;
+    for (let i = 0; i < n; i++) { L.vx += (k * (L.tx - L.x) - cd * L.vx) * h; L.vy += (k * (L.ty - L.y) - cd * L.vy) * h; L.x += L.vx * h; L.y += L.vy * h; }
+    const pt = L.drag ? 1 : 0; L.press += (pt - L.press) * Math.min(1, dt * 14);
+    const tg = target(now), a = Math.min(1, dt * 9); let dsh = 0;
+    for (const key of ['w', 'h', 'rad', 'M', 'bz', 'mg']) { const dv = tg[key] - SH[key]; SH[key] += dv * a; dsh += Math.abs(dv); }
+    const moving = L.drag || Math.abs(L.vx) > 2 || Math.abs(L.vy) > 2 || Math.abs(L.tx - L.x) > .5 || Math.abs(L.ty - L.y) > .5 || Math.abs(L.press - pt) > .01 || dsh > .02 || mode === 'morph';
+    if (moving || dirty || scene === 1 || scene === 0) {
+      if (mode === 'pill' && L.y > barY() - 10) { let b = 0, bd = 1e9; for (let i = 0; i < 5; i++) { const d = Math.abs(tabX(i) - L.x); if (d < bd) { bd = d; b = i; } } active = b; }
+      drawScene(now);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc);
+      const sp = Math.hypot(L.vx, L.vy), kst = mode === 'pill' || mode === 'orb' ? 1 : .35;
+      const st = Math.min(sp * .055, 46) * kst, sq = Math.min(sp * .018, 9) * kst, sz = 1 + .14 * L.press;
+      gl.uniform2f(uR, sc.width, sc.height);
+      gl.uniform4f(uL, L.x * DPR, L.y * DPR, (SH.w + st) * sz * DPR, (SH.h - sq) * sz * DPR);
+      gl.uniform4f(uQ, P.refr * DPR, P.bezel * SH.bz * DPR, P.disp, P.mag + SH.mg + .06 * L.press);
+      gl.uniform4f(uZ, DPR, P.spec, P.tint, SH.rad);
+      gl.uniform4f(uX, SH.M, WORD.w * DPR, WORD.h * DPR, RANGE * DPR);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      dirty = false;
+    }
+    requestAnimationFrame(frame);
+  }
+  const fl = document.fonts && document.fonts.load ? Promise.all(['700 30px', '600 12px', '400 13px'].map(f => document.fonts.load(f + ' "IBM Plex Sans Arabic"'))).catch(() => {}) : Promise.resolve();
+  fl.then(() => { buildWord($('word').value.trim()); resize(); home(active); L.x = L.tx; L.y = L.ty; morphT0 = performance.now(); requestAnimationFrame(frame); });
+  window.__L = L; window.__go = (x, y) => { L.tx = x; L.ty = y; dirty = true; }; window.__shape = setShape;
+})();
+</script>
+</body>
+</html>
