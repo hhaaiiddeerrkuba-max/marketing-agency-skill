@@ -8,13 +8,35 @@ A Claude skill that turns a plain request into finished marketing work in **your
 
 ## ابدي من هنا
 
-**[صفحة ابدأ](https://hhaaiiddeerrkuba-max.github.io/marketing-agency-skill/)** بيها الخطوات حسب جهازك.
+**١. انسخ هذا الرابط**
 
-1. **ثبّت:** افتح [claude.ai/plugins](https://claude.ai/plugins) ← Add ← **Add marketplace** ← الصق رابط هذا المستودع ← اختار «وكالة التسويق» ← Add.
-2. **ابدأ:** محادثة جديدة، واكتب «ابدأ وكالة التسويق». يفتح لك صفحة هويتك.
-3. **هويتك:** اختار ٥ أشياء، انسخ البطاقة، والصقها. وبعدها اطلب أي محتوى.
+```
+https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill
+```
 
-ما يقبل الرابط؟ نزّل [الملف](../../raw/main/haider-marketing-agency.zip) وارفعه من Add ← **Upload plugin**. لازم Code execution يكون شغال من Settings ← Capabilities.
+**٢. ثبّتها بحسابك (مرة وحدة)**
+
+افتح [claude.ai/plugins](https://claude.ai/plugins) من المتصفح وسجّل دخولك:
+
+1. اضغط **Add** وبعدها **Add marketplace**.
+2. الصق الرابط ووافق.
+3. اختار «وكالة التسويق» واضغط **Add**.
+
+**٣. افتح محادثة جديدة بكلاود واكتب**
+
+```
+ابدأ وكالة التسويق
+```
+
+**٤. اختار هويتك**
+
+كلاود يفتح لك صفحة الهوية. اختار ٥ أشياء، اضغط «نسخ البطاقة»، والصقها بالمحادثة. وبعدها اطلب أي محتوى.
+
+### ما اشتغلت؟
+
+- **من التلفون وما لقيت زر Add:** ثبّتها من أي حاسبة بنفس حسابك، وتشتغل بعدها بتلفونك.
+- **ما يقبل الرابط:** نزّل [الملف](../../raw/main/haider-marketing-agency.zip) وارفعه من Add ← **Upload plugin**.
+- **كلاود ما يستعملها:** شغّل Code execution من Settings ← Capabilities، وابدي محادثة جديدة.
 
 Claude Code: `/plugin install haider-marketing-agency --marketplace hhaaiiddeerrkuba-max/marketing-agency-skill`
 
