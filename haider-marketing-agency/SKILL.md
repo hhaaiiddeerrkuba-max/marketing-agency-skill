@@ -1,22 +1,33 @@
 ---
 name: haider-marketing-agency
-description: "وكالة تسويق كاملة بسكل واحد من حيدر: قائمة أرقام (مونتاج، هوكات، سكربتات، فويس أوفر، كاروسيل، صور، إعلانات، موشن و3D). أول استخدام يسوي إعداد لمرة وحدة: يربط Google Drive ويثبّت هويتك البصرية، وبعدها يشتغل بيها تلقائياً. A full marketing-agency studio in one skill by Haider: numbered menu for reels, edits, hooks, scripts, voiceover, carousels, covers, ads, motion and 3D, with a one-time setup that saves your visual identity (from the bundled identity page or a short interview). Works on Claude and ChatGPT."
+description: "Full marketing and design studio in the user's own visual identity. Use this skill whenever the user wants a reel, video edit, hook, script, caption, content plan, voiceover, post, carousel, story, cover, thumbnail, ad, motion or 3D video, brand colours or a visual identity, or sends a video, link, voice note or photo to work on, even if they never say \"marketing\". استعملها لأي طلب: ابدأ وكالة التسويق، سوي ريل، منتج الفيديو، موشن، هوك، سكربت، كابشن، خطة محتوى، فويس أوفر، بوست، كاروسيل، غلاف، إعلان، ثري دي، هوية بصرية، حلل الريل، سوي مثله. Starts from plain words and shows a numbered menu only when the request is unclear. The identity is saved once and reused. Not for reports, spreadsheets, slide decks or websites."
 ---
 
 # Marketing Agency by Haider — وكالة تسويق بسكل واحد
 
-Made by Haider · instagram.com/haiderkubbba. One skill that acts as a whole creative team (strategist, writer, editor, motion designer, sound, QC). The user picks a number from a menu; the skill runs it end to end in the user's own visual identity.
+Made by Haider · instagram.com/haiderkubbba. One skill that acts as a whole creative team (strategist, writer, editor, motion designer, sound, QC). The user says what they want in plain words (or picks a number); the skill runs it end to end in the user's own visual identity.
 
 Reply in the user's language and dialect (Arabic dialect if they write in one; keep it short and simple, phone friendly). If the user says they did not understand, explain simpler and shorter, never longer.
 
-## A. On every call (in this order)
-1. **Find the setup** (`references/first-run.md`, «Find the setup»). If the user's message holds a card starting `=== VISUAL IDENTITY ===` (from the identity page `assets/identity-system.html`), import it first (first-run.md section 0). If the card ends with a FILES block and this skill's folder is not installed (ChatGPT, another tool), fetch the fonts, pointers and engine files from `files_base` (or ask the user for `all_files_zip`); never fall back to a system font. No setup found → run the **one-time first-run** from the same file, then continue. A setup found → read the identity card and assets index silently; never ask again for anything already saved.
-2. First use on Claude with an Artifact tool: build the identity page for them as an artifact right away (first-run.md Step 1b); do not make them find a file. Then say in one line what the user sent (video / link / voice / image / text / nothing).
-3. **Always show the full menu (section B)**, put ⭐ on the 1-3 numbers that fit what was sent, then stop and wait. The user may pick several («3+15»), or write «0» / free text.
-4. After the pick: ask only what is missing (one batch, max 2-3 questions, AskUserQuestion when available), then run the recipe from `references/recipes.md`. If the user is away, take the ⭐ default and say which.
-5. **Max-effort mode is always on** (`references/motion-engine.md`, section H): full detail, speed never beats correctness. If something cannot be done properly in this session, say so before starting.
+## Links (always the newest identity page)
+- Identity page, open to anyone: https://hhaaiiddeerrkuba-max.github.io/marketing-agency-skill/identity/
+- Same page inside Claude: https://claude.ai/artifact/9XDmb2rxD1drSJLeKEmTvs (opens for others only if its owner shared it)
+- Same page as a file: `assets/identity-system.html` (works offline in any browser)
+- Skill and updates: https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill
 
-## B. The menu (show exactly, numbers fixed)
+With an Artifact tool, publish the file as the user's own private artifact (it works from the first message); add the first link under it as a spare. Without that tool, give the first link; if it does not open, send the file.
+
+## Start phrase
+«ابدأ وكالة التسويق», «استخدم وكالة التسويق», "start marketing agency", or the skill picked with no request → follow `references/first-run.md`, section 1c: a saved identity → one line naming it and «شنو تريد نسوي؟»; no identity → build their identity page in that same first reply, without asking permission and without the menu.
+
+## A. On every call (in this order)
+1. **Understand the request** with `references/intent.md`. One clear job → say it in one line and start; no menu. Unclear, a greeting, or «شنو تكدر تسوي» → show the menu in section B with ⭐ on 1-3 numbers and wait. A number always works.
+2. **Find the identity, silently** (`references/first-run.md`): a pasted `=== VISUAL IDENTITY ===` card → the user's Drive folder → the project's files. Found → use it and never ask again for what it holds.
+3. **No identity yet?** Never block the user. For words only (hooks, scripts, captions, plans) work right away. For anything designed, offer two ways in one short message: their identity page, built right away as in first-run.md 1c (5 choices, copy the card, paste it here), or «كمل بألوان جاهزة» = the Clean preset now and the identity later. A card with a FILES block on a platform without this folder → fetch fonts and engines from `files_base`.
+4. **Ask only what is missing**: one batch, at most 2-3 questions, suggested answer first. User away → take the suggested answer and say which.
+5. **Run the recipe** from `references/recipes.md`, at full quality (`references/motion-engine.md`, section H). If something cannot be done here, say it before starting.
+
+## B. The menu (only when the request is unclear or the user asks; show exactly, numbers fixed)
 ```
 🎬 وكالة التسويق — اختار رقم
 
@@ -47,7 +58,7 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 📝 محتوى جاهز
 20 ستوري بورد مشهد مشهد
 21 فويس أوفر
-22 كاروسيل أو بوست بهويتي
+22 بوست أو كاروسيل بهويتي (ثابت، بكل المقاسات، مجسمات 3D واقعية)
 23 كابشن + هاشتاكات + تعليق مثبت
 🖼️ صورة
 24 ستيكر راس
@@ -67,11 +78,12 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 
  0 اكتب شنو تريد بكلامك، وأني أختار الأنسب وأقلّك قبل ما أبدي
 ```
-0 / free text: read the words, map them to the best number(s), say «راح أسوّي رقم X» in one line and wait for OK. **32** opens `references/identity-system.md` («Projects» and «Edit mode»); a user who wants to change the look visually gets the identity page again (`identity-system.md` section 0) and pastes the new card.
+0 / free text: map the words with `references/intent.md`, say «راح أسوي …» in one line and start. **32** opens `references/identity-system.md` («Projects» and «Edit mode»); a user who wants to change the look visually gets the identity page again (`identity-system.md` section 0) and pastes the new card.
 
 ## C. Fixed rules (all numbers)
 - **The identity card is the law.** Colours, fonts, background style, mood, motion style, guide element, allowed facts, forbidden things and signature lines come from the user's saved card (`references/identity-system.md`). A reference or request never changes the saved identity unless the user clearly says yes; then offer to update the card (write it only after the yes).
 - **Projects (used any time, not one-time).** The one-time part is only the setup. After that the user can use the skill for any project, at any moment: each project is a saved identity with its own name. If more than one project is saved, take the one named in the user's message, or ask which one (one short question, saved projects as options plus «مشروع جديد»), keep it for the rest of the conversation, and never mix projects. The user can add a project, rename it, switch, edit or delete it at any time (`references/identity-system.md`, «Projects»).
+- **Screen spelling** follows the card's `spelling:` line (for Iraqi: ك or گ). Voice text is a separate layer. Check it before every render (`references/craft-rules.md`, section 9).
 - **Fonts only from the identity.** Use the fonts in the card (the user's Drive Fonts folder, or the free fallbacks in `assets/fonts/`: Tajawal, Cairo, IBM Plex Sans Arabic). Never DejaVu or any system/default font; check frames for fallback glyphs. Download Drive fonts with the Drive download tool (it saves to disk; never read font bytes into the chat).
 - **Truth.** Never invent numbers, prices, results, reviews, quotes or facts; never change the user's words or meaning. Only facts listed under «allowed facts» in the card; unknown = leave out or ask once.
 - **The user's footage and face are kept**; never replaced by generated scenes or AI faces without approval. A logo is used only from the user's original file, never redrawn. Characters only from the user's uploaded files.
@@ -79,6 +91,8 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 - **Writing:** one simple story (a moment the viewer knows → development → payoff), hook in the first 1-2 s, a tease hook is paid off honestly at the end, give at most 2-3 options and recommend one. On-screen text is spelled the way the card says (dialect spelling matters); text drawn in video is shaped properly RTL; Latin words stay separate from Arabic.
 - **Approval gates:** script/captions approved → storyboard approved → render. Never render before approval. For hero pieces add 3 visual directions before the storyboard.
 - **Permanent changes:** after an approval or rejection of a style element, ask if it should become permanent; say «انحفظ» only after the write to the user's Drive card succeeds.
+- **Post mode (stills).** When the card's type is بوست / كاروسل / غلاف / ثمبنيل, the card has a `POST MODE` block, or the user asks for any still image, follow `references/post-design.md`: every motion, camera, transition, pointer, effect and 3D option is built as its STILL form (table there), realistic 3D objects come from `enginepost/objects3d.py`, one build is delivered in every size the card lists (default 4:5 + 2x, 1:1, 9:16), sound and edit-rhythm options are ignored. Never treat a post as a frozen video and never drop an option because it "only moves".
+- **Writing and hooks:** for any number that writes words (hooks, scripts, captions, carousel copy, content plans) follow `references/writing-hooks.md` (know or research, one-line brief, hook library, the six hook checks).
 - **Honesty about limits.** The cloud shell often cannot reach Instagram/TikTok and has no package installs; check tools first (`ffmpeg`, Python PIL/cv2/numpy, node, Chrome) and say what could not be done or checked.
 
 ## D. Delivery (every final file)
@@ -106,6 +120,8 @@ Rules that never change on any platform: the identity card is the law, no invent
 | `references/first-run.md` | Every call (find the setup) and the first time (one-time setup: connect Google Drive, create the folder, interview, save) |
 | `references/identity-system.md` | The identity page and card import (section 0), setup interview, menu 32, option codes (sizes, styles, backgrounds, mood, motion, camera, cursor), the card format |
 | `assets/identity-system.html` + `assets/pointers/` | The offline identity page users open to pick their identity and copy the card; the 26 pointer images P01-P26 |
+| `references/intent.md` | Every call: words → job, mood words → change, standing rules, when to ask |
+| `references/editing.md` | Talking footage, hooks in the first 1.5 s, face-safe text, gestures, one-shape morph, short ads |
 | `references/recipes.md` | The step-by-step recipe for every menu number 1-31 |
 | `references/motion-engine.md` | Render engine, motion language, board journey + morph, guide dot, sound, QC checklist, max-effort rules |
 | `references/3d-method.md` + `engine3d/` | Any 3D ask (number 31 or any other number that wants 3D) |
@@ -113,4 +129,9 @@ Rules that never change on any platform: the identity card is the law, no invent
 | `engine3d/deep-layers/` | D3-FLOAT (floating card), D3-LAYERS (posts split into 3D layers), the CAM-AUTO camera rule, and `lens.py` for the iOS 26 glass lens (D4, ANI-LENS, T-LENS, C-LENS; read `references/glass-lens.md`) |
 | `agents/openai.yaml` | ChatGPT/Codex display name and default prompt (optional metadata) |
 | `universal/PROJECT-INSTRUCTIONS.md` | Paste-in instructions for ChatGPT Projects / Custom GPTs / Claude Projects when skills are unavailable |
-| `assets/fonts/` | Free fallback fonts (OFL): Tajawal, Cairo, IBM Plex Sans Arabic |
+| `assets/fonts/` | Free fallback fonts (OFL): Tajawal, Cairo, IBM Plex Sans Arabic, Lalezar and the other families listed in the identity page |
+| `references/post-design.md` + `enginepost/` | Post mode: stills, carousels, covers, thumbnails in every size; the motion -> still table; realistic 3D objects (`objects3d.py`), the canvas engine (`postkit.py`), a worked example (`examples/`) |
+| `enginepost/previews.py` | Draws the 309 example images the identity page shows in post mode (`python3 enginepost/previews.py pp` next to the page, about 30 s; add `--pal` for the user's colours). The hosted page already has them |
+| `references/writing-hooks.md` | Hooks and copy for every number that writes words |
+| `references/craft-rules.md` | Brief, story, motion numbers, camera, characters, reference report, sound decision, spelling, final check |
+| `engine3d/clay/` | Glossy solid 3D objects and 3D Arabic words for explainers, ads, covers and carousels (read its `README.md`) |

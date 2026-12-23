@@ -1,0 +1,6 @@
+interface:
+  display_name: "Marketing Agency by Haider"
+  short_description: "وكالة تسويق بسكل واحد: هوكات، سكربتات، مونتاج، كاروسيل، إعلانات، موشن و3D بهويتك"
+  default_prompt: "استخدم وكالة التسويق: أريد أسوي محتوى لصفحتي، وابدي بهويتي البصرية."
+policy:
+  allow_implicit_invocation: true
