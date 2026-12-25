@@ -181,7 +181,7 @@ body.ez #ez{display:block}body.ez>header,body.ez>#tabs,body.ez>main,body.ez>#doc
  <label class="f">شنو تريد منه؟</label><div class="row" id="rt"></div>
  <label class="f" for="rn">بكلماتك</label><textarea id="rn" placeholder="مثال: أريد حركة الكاميرا بس"></textarea>
  <label class="f">أو ملف من عندك</label><button class="dz" id="dz"><b>اختار صورة أو فيديو</b><span>تطلع ألوانه وحدها، ويبقى بجهازك</span></button>
- <div class="row" style="margin-top:10px"><button class="chip" id="rdr" disabled>ارفعه للـDrive</button></div>
+ <div class="row" id="rdw" style="margin-top:10px" hidden><button class="chip" id="rdr" disabled>ارفعه للـDrive</button></div>
  <p class="h" id="rst" style="margin-top:8px"></p><div id="rp"></div>
 </div>
 <div data-f="saved" hidden>
@@ -685,7 +685,8 @@ const pickF=()=>$("rf").click();$("icol").onclick=pickF;$("dz").onclick=pickF;$(
 document.addEventListener("paste",e=>{if(EZ.on)return;const f=e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0];if(f)useFile(f)});
 let CURF=null;function useFile(f){CURF=f;S.rid="";S.rname=f.name;S.rc=[];$("rst").textContent="";const u=URL.createObjectURL(f),fin=el=>{try{S.rc=roles(extract(el))}catch(x){S.rc=[]}go("cd","ref");const p=document.createElement(el.tagName==="VIDEO"?"video":"img");p.src=u;p.style.cssText="width:100%;max-height:320px;object-fit:contain;border-radius:18px;margin:10px 0;display:block";if(p.tagName==="VIDEO"){p.muted=p.loop=p.playsInline=true;p.play().catch(()=>0)}$("rp").prepend(p);toast(S.rc.length?"طلعت ألوانه":"ما كدرت أقرا ألوانه")};
  if(!/^(image|video)\//.test(f.type)){go("cd","ref");return toast("الألوان تطلع من صورة أو فيديو بس")}if(f.type.startsWith("video")){const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=u;v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/2)};v.onseeked=()=>{v.onseeked=null;fin(v)};v.onerror=()=>toast("هالفيديو ما ينفتح هنا")}else{const i=new Image();i.onload=()=>fin(i);i.onerror=()=>toast("ما انفتحت الصورة");i.src=u}}
-/* upload the reference to the owner's own Drive, only on the button */
+/* upload the reference to the owner's own Drive, only on the button. The button shows only where the page has that permission */
+if(window.claude&&claude.use)claude.use("mcp").then(m=>{if(m)$("rdw").hidden=false}).catch(()=>{});
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
 $("rdr").onclick=async()=>{const f=CURF,st=$("rst");if(!f)return toast("اختار ملف أول");st.textContent="جاري الرفع...";let m=null;try{m=await claude.use("mcp")}catch(e){}if(!m){st.textContent="الرفع المباشر ما يشتغل بهالنافذة. افتح الصفحة من تطبيق Claude، أو دز الملف بالمحادثة.";return}
  let fa=false;try{const lt=await m.listTools();fa=!!lt.fileArgs}catch(e){}const type=f.type||"application/octet-stream",input={title:f.name,contentMimeType:type,disableConversionToGoogleType:true};
@@ -720,7 +721,8 @@ function zdraw(){hush();ZC=null;const c=ZL[Z],z=$("zs"),pm=PM(),im=(s,k)=>{z.cla
  const r=u?u[1]:O[c][4];$("zx").textContent=`${c}${r?": "+r:""}`;$("zr").open=false;const on=ZF?fo(ZF).pick.includes(c):has(c);$("zk").textContent=on?"مختار، اضغط تشيله":"اختاره";$("zk").classList.toggle("s",on);$("zpl").hidden=!SND[c]}
 $("zk").onclick=()=>{pick(ZL[Z],ZF);zdraw()};$("zpv").onclick=()=>{Z=(Z-1+ZL.length)%ZL.length;zdraw()};$("znx").onclick=()=>{Z=(Z+1)%ZL.length;zdraw()};$("zq").onclick=zclose;$("zm").onclick=e=>{if(e.target.id==="zm")zclose()};$("zpl").onclick=()=>play(ZL[Z]);
 document.addEventListener("keydown",e=>{if(!$("zm").hidden){if(e.key==="Escape")zclose();if(e.key==="ArrowRight")$("zpv").click();if(e.key==="ArrowLeft")$("znx").click()}else if(!$("find").hidden&&e.key==="Escape")fclose()});
-function openGlass(){const d=document.createElement("div");d.className="sh";d.innerHTML='<div style="position:absolute;inset:0;background:#000"><iframe title="الزجاج الحي" style="border:0;width:100%;height:100%"></iframe></div><button class="chip" style="position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 10px)">سد</button>';d.querySelector("button").onclick=()=>{d.remove();lockY(0)};const g=$("glassdoc"),fr=d.querySelector("iframe");if(g)fr.srcdoc=g.textContent.replace(/<\\\/script/g,"<\/script");else fr.src="glass.html";document.body.append(d);lockY(1)}
+function openGlass(){const d=document.createElement("div");d.className="sh";d.innerHTML='<div style="position:absolute;inset:0;background:#000"><iframe title="الزجاج الحي" style="border:0;width:100%;height:100%"></iframe></div><button class="chip" style="position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 10px)">سد</button>';d.querySelector("button").onclick=()=>{d.remove();lockY(0)};const g=$("glassdoc"),fr=d.querySelector("iframe");const tj=([...document.querySelectorAll("style")].map(x=>x.textContent).join("").match(/@font-face\{font-family:Tj;[^}]*\}/g)||[]).join("").replace(/font-family:Tj;/g,'font-family:"IBM Plex Sans Arabic";');/* one single file has no font files beside it and may be offline: use the page's own font, nothing from outside */
+ if(g)fr.srcdoc=g.textContent.replace(/<\\\/script/g,"<\/script").replace(/<link [^>]*fonts\.googleapis[^>]*>\s*/,"").replace(/(?:@font-face\{font-family:"IBM Plex Sans Arabic"[^}]*\}\s*)+/,()=>tj);else fr.src="glass.html";document.body.append(d);lockY(1)}
 
 /* ===== search in every section ===== */
 const SX={me:"كاركتر كركتر شخصيتي ثري دي روبوت character avatar robot",col:"لون باليت color",font:"خطوط فونت font",proj:"قياس مقاس حجم size",img:"صورة صور لوغو",write:"املاء لهجة كتابة",ref:"مرجع رفرنس reference",saved:"حفظ محفوظة",merge:"مكرر متشابه دمج"};
