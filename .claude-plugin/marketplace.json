@@ -1,12 +1,12 @@
 {
   "name": "haider-agency",
-  "description": "وكالة التسويق: ريلز، هوكات، سكربتات، بوستات، إعلانات وموشن بهويتك",
+  "description": "وكالة التسويق: ريلز، هوكات، سكربتات، بوستات، إعلانات، موشن، شخصية 3D وأفلام ثري دي بهويتك",
   "owner": { "name": "Haider", "url": "https://www.instagram.com/haiderkubbba/" },
   "plugins": [
     {
       "name": "haider-marketing-agency",
       "source": "./plugin",
-      "description": "Marketing and design studio in your own visual identity. وكالة تسويق كاملة بهويتك. بعد التثبيت اكتب: ابدأ وكالة التسويق"
+      "description": "Marketing and design studio in your own visual identity, with a 3D character and cinema-level 3D. وكالة تسويق كاملة بهويتك، وياها شخصية 3D تحچي وأفلام ثري دي. بعد التثبيت اكتب: ابدأ وكالة التسويق"
     }
   ]
 }

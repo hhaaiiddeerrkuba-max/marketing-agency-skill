@@ -1,6 +1,6 @@
 # Glass lens (iOS 26 Liquid Glass) — D4, ANI-LENS, T-LENS, C-LENS
 
-Reference: a real iPhone screen recording (a dark tab bar with a glass lens sliding between icons). Live interactive page: https://claude.ai/artifact/2Pqe9fqYq1q4AnhbHpw7sj (older, lens only). The newer single-file reference with all shapes is `assets/glass/lens-webgl.html`; the identity page opens it with the button «جرّب الزجاج الحي».
+Reference: a real iPhone screen recording (a dark tab bar with a glass lens sliding between icons). The live reference with all shapes is one file: `assets/glass/lens-webgl.html`; the identity page opens it with the button «جرّب الزجاج الحي».
 
 ## What it is (not a frosted card)
 A capsule of glass over finished content:

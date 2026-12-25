@@ -1,6 +1,6 @@
 ---
 name: haider-marketing-agency
-description: "Full marketing and design studio in the user's own visual identity. Use this skill whenever the user wants a reel, video edit, hook, script, caption, content plan, voiceover, post, carousel, story, cover, thumbnail, ad, motion or 3D video, brand colours or a visual identity, or sends a video, link, voice note or photo to work on, even if they never say \"marketing\". استعملها لأي طلب: ابدأ وكالة التسويق، سوي ريل، منتج الفيديو، موشن، هوك، سكربت، كابشن، خطة محتوى، فويس أوفر، بوست، كاروسيل، غلاف، إعلان، ثري دي، هوية بصرية، حلل الريل، سوي مثله. Starts from plain words and shows a numbered menu only when the request is unclear. The identity is saved once and reused. Not for reports, spreadsheets, slide decks or websites."
+description: "Full marketing and design studio in the user's own visual identity. Use this skill whenever the user wants a reel, video edit, hook, script, caption, content plan, voiceover, post, carousel, story, cover, thumbnail, ad, motion or 3D video, brand colours or a visual identity, or sends a video, link, voice note or photo to work on, or pastes a card that starts with === VISUAL IDENTITY ===, even if they never say \"marketing\". استعملها لأي طلب: ابدأ وكالة التسويق، سوي ريل، منتج الفيديو، موشن، هوك، سكربت، كابشن، خطة محتوى، فويس أوفر، بوست، كاروسيل، غلاف، إعلان، ثري دي، شخصية تحچي، هوية بصرية، حلل الريل، سوي مثله. Starts from plain words and shows a numbered menu only when the request is unclear. The identity is saved once and reused. Not for reports, spreadsheets, slide decks or websites."
 ---
 
 # Marketing Agency by Haider — وكالة تسويق بسكل واحد
@@ -15,6 +15,13 @@ Reply in the user's language and dialect (Arabic dialect if they write in one; k
 - Skill and updates: https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill
 
 Give the page this way: with an Artifact tool, publish the file as the user's own private artifact. If that is missing or fails, send the file itself. If neither works, ask the five choices in the chat (work, colours, font, shape, motion) and write the card yourself. Do not give the maker's copy to anyone else.
+
+## The two skills beside this one
+They come in the same plugin; their folders lie next to this one (`../haider-character-3d/SKILL.md`, `../haider-cinema-3d/SKILL.md`). Read their SKILL.md before the first step.
+- **`haider-character-3d`**: a 3D character that talks, points, counts and reacts. Ready: a robot host in the user's colours. Or the user's own character.
+- **`haider-cinema-3d`**: strong 3D films: jelly that becomes the thing that is said, real scanned objects, rooms, sea, 60 frames.
+
+Not there? A pasted card names them in its FILES block (`character_base`, `character_zip`, `cinema_base`, `cinema_zip`): take them from those links. Links closed too? Say it in one line and use the fallback of the rule in section C.
 
 ## Start phrase
 «ابدأ وكالة التسويق», «استخدم وكالة التسويق», "start marketing agency", or the skill picked with no request → follow `references/first-run.md`, section 1c: a saved identity → one line naming it and «شنو تريد نسوي؟»; no identity → build their identity page in that same first reply, without asking permission and without the menu.
@@ -43,7 +50,7 @@ Give the page this way: with an Artifact tool, publish the file as the user's ow
  9 فرّغ الكلام نص
 🎙️ صوتي
 10 صوتي ← فيديو موشن
-11 صوتي ← شخصيتي تحچيه (إذا ضفت شخصية بالهوية)
+11 صوتي ← شخصية 3D تحچيه (روبوت بألوانك، أو كاركترك)
 12 نظّف الصوت ورتّبه
 💡 فكرة أو كلمة
 13 ١٠ هوكات
@@ -70,7 +77,7 @@ Give the page this way: with an Artifact tool, publish the file as the user's ow
 📊 بعد النشر
 30 حلّل أرقام ريل نزّلته
 🧊 ثري دي
-31 فيديو 3D: مجسمات + كاميرا تغطس وتلف
+31 فيديو 3D سينمائي: مادة هلامية تتشكل + مجسمات حقيقية + ٦٠ فريم
 
 ⚙️ هويتي
 32 مشاريعي وهويتي: اعرضها، مشروع جديد، غيّر اسم مشروع، عدّل ألوان وخطوط وستايل
@@ -85,12 +92,15 @@ Give the page this way: with an Artifact tool, publish the file as the user's ow
 - **Screen spelling** follows the card's `spelling:` line (for Iraqi: ك or گ). Voice text is a separate layer. Check it before every render (`references/craft-rules.md`, section 9).
 - **Fonts only from the identity.** Use the fonts in the card (the user's Drive Fonts folder, or the free fallbacks in `assets/fonts/`: Tajawal, Cairo, IBM Plex Sans Arabic). Never DejaVu or any system/default font; check frames for fallback glyphs. Download Drive fonts with the Drive download tool (it saves to disk; never read font bytes into the chat).
 - **Truth.** Never invent numbers, prices, results, reviews, quotes or facts; never change the user's words or meaning. Only facts listed under «allowed facts» in the card; unknown = leave out or ask once.
-- **The user's footage and face are kept**; never replaced by generated scenes or AI faces without approval. A logo is used only from the user's original file, never redrawn. Characters only from the user's uploaded files.
+- **The user's footage and face are kept**; never replaced by generated scenes or AI faces without approval. A logo is used only from the user's original file, never redrawn. Characters: the user's own files, or the ready robot host of `haider-character-3d`. Never another person's face, never a known character, and never a character nobody asked for.
 - **References teach style only** (camera, pacing, type, transitions, sound tempo), never their text, footage, music, logo or topic; never override the user's colours, fonts or characters. Do not copy other creators' work, characters or brands.
 - **Writing:** one simple story (a moment the viewer knows → development → payoff), hook in the first 1-2 s, a tease hook is paid off honestly at the end, give at most 2-3 options and recommend one. On-screen text is spelled the way the card says (dialect spelling matters); text drawn in video is shaped properly RTL; Latin words stay separate from Arabic.
 - **Approval gates:** script/captions approved → storyboard approved → render. Never render before approval. For hero pieces add 3 visual directions before the storyboard.
 - **Permanent changes:** after an approval or rejection of a style element, ask if it should become permanent; say «انحفظ» only after the write to the user's Drive card succeeds.
 - **Post mode (stills).** When the card's type is بوست / كاروسل / غلاف / ثمبنيل, the card has a `POST MODE` block, or the user asks for any still image, follow `references/post-design.md`: every motion, camera, transition, pointer, effect and 3D option is built as its STILL form (table there), realistic 3D objects come from `enginepost/objects3d.py`, one build is delivered in every size the card lists (default 4:5 + 2x, 1:1, 9:16), sound and edit-rhythm options are ignored. Never treat a post as a frozen video and never drop an option because it "only moves".
+- **One technique for the whole video.** A card with a `FULL VIDEO` block names one technique (`FV-*`). It carries the film from the first to the last second, by its `how:` line. `mode: ONLY` = nothing joins: no other style, camera move, transition or effect. `mode: WITH OPTIONS` = only the sections named in `joins_it` support it. «you choose the technique» = take the one from the list that fits the subject best and say which in one line. Where each one is built: `FV-LETTERS` → `engine3d/letters/` · `FV-ME` → `haider-character-3d` · `FV-GEL`, `FV-ROOMS`, `FV-SEA` → `haider-cinema-3d` · `FV-SCENE` → `engine3d/` · `FV-MORPH`, `FV-BOARD`, `FV-ZOOM`, `FV-TYPE`, `FV-DATA` → `references/motion-engine.md` · `FV-SELFIE` → number 2 · `FV-GESTURE` → number 5.
+- **A character goes to `haider-character-3d`:** number 11, «شخصية», «كاركتر», «روبوت يحچي», «مقدّم», or a card with `character_moves:`. Its movement check runs before every render and only moves that say PASS are rendered. This skill keeps the identity, the script and storyboard approval, captions, sound and delivery. Fallback without it: the 2D rig in `references/motion-engine.md`, only with a character file of the user.
+- **Strong 3D goes to `haider-cinema-3d`:** any ask for morph, gel, real objects, «شغل قوي», «مثل بلندر» or «أفتر إفكت», number 31, or a card with a `cinema_3d:` line (codes C3-*). It renders jelly morphs, real scanned models, saturated colour, one shot without cuts, 60 fps and original sound. This skill keeps the identity, the approvals and the delivery. Fallback without it: `references/3d-method.md`. The scenes D3-MAP, D3-CITY, D3-STAGE, D3-BOARD, D3-FLOAT, D3-LAYERS and the glass lens stay in `engine3d/`.
 - **Writing and hooks:** for any number that writes words (hooks, scripts, captions, carousel copy, content plans) follow `references/writing-hooks.md` (know or research, one-line brief, hook library, the six hook checks).
 - **Honesty about limits.** The cloud shell often cannot reach Instagram/TikTok and has no package installs; check tools first (`ffmpeg`, Python PIL/cv2/numpy, node, Chrome) and say what could not be done or checked.
 
@@ -118,19 +128,22 @@ Rules that never change on any platform: the identity card is the law, no invent
 |---|---|
 | `references/first-run.md` | Every call (find the setup) and the first time (one-time setup: connect Google Drive, create the folder, interview, save) |
 | `references/identity-system.md` | The identity page and card import (section 0), setup interview, menu 32, option codes (sizes, styles, backgrounds, mood, motion, camera, cursor), the card format |
-| `assets/identity-system.html` + `assets/pointers/` | The offline identity page users open to pick their identity and copy the card; the 26 pointer images P01-P26 |
+| `assets/identity-system.html` + `assets/pointers/` | The identity page in one file (about 9 MB, works offline): the user presses a picture, answers one question and copies the card; the 26 pointer images P01-P26 |
 | `references/intent.md` | Every call: words → job, mood words → change, standing rules, when to ask |
 | `references/editing.md` | Talking footage, hooks in the first 1.5 s, face-safe text, gestures, one-shape morph, short ads |
 | `references/recipes.md` | The step-by-step recipe for every menu number 1-31 |
 | `references/motion-engine.md` | Render engine, motion language, board journey + morph, guide dot, sound, QC checklist, max-effort rules |
-| `references/3d-method.md` + `engine3d/` | Any 3D ask (number 31 or any other number that wants 3D) |
+| the skill `haider-character-3d` | A 3D character: number 11, cards with `character_moves:` or `FV-ME` |
+| the skill `haider-cinema-3d` | Strong 3D: number 31, morph, gel, real objects, cards with `cinema_3d:` |
+| `engine3d/letters/` | Objects whose whole surface is written with one word (`FV-LETTERS`): one command from the card's `config.json` line to the film (read its `README.md`) |
+| `references/3d-method.md` + `engine3d/` | 3D map, city, stage, board, floating card, layers; and every 3D ask when `haider-cinema-3d` is not there |
 | `assets/glass/lens-webgl.html` | Live WebGL reference for the glass: capsule, window, orb, word, morph (the identity page opens it with «جرّب الزجاج الحي») |
 | `engine3d/deep-layers/` | D3-FLOAT (floating card), D3-LAYERS (posts split into 3D layers), the CAM-AUTO camera rule, and `lens.py` for the iOS 26 glass lens (D4, ANI-LENS, T-LENS, C-LENS; read `references/glass-lens.md`) |
 | `agents/openai.yaml` | ChatGPT/Codex display name and default prompt (optional metadata) |
 | `universal/PROJECT-INSTRUCTIONS.md` | Paste-in instructions for ChatGPT Projects / Custom GPTs / Claude Projects when skills are unavailable |
-| `assets/fonts/` | Free fallback fonts (OFL): Tajawal, Cairo, IBM Plex Sans Arabic, Lalezar and the other families listed in the identity page |
+| `assets/fonts/` | Free fallback fonts (OFL): Tajawal (with گ چ ژ in `TajawalIraqi-*.ttf`), Cairo, IBM Plex Sans Arabic, Lalezar and the other families listed in the identity page |
 | `references/post-design.md` + `enginepost/` | Post mode: stills, carousels, covers, thumbnails in every size; the motion -> still table; realistic 3D objects (`objects3d.py`), the canvas engine (`postkit.py`), a worked example (`examples/`) |
-| `enginepost/previews.py` | Draws the 309 example images the identity page shows in post mode (`python3 enginepost/previews.py pp` next to the page, about 30 s; add `--pal` for the user's colours). The hosted page already has them |
+| `enginepost/previews.py` | Draws still examples of the post options in the user's colours (`python3 enginepost/previews.py OUT --pal ...`). The identity page already has its own |
 | `references/writing-hooks.md` | Hooks and copy for every number that writes words |
 | `references/craft-rules.md` | Brief, story, motion numbers, camera, characters, reference report, sound decision, spelling, final check |
 | `engine3d/clay/` | Glossy solid 3D objects and 3D Arabic words for explainers, ads, covers and carousels (read its `README.md`) |
