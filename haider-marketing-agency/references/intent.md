@@ -23,6 +23,7 @@ Ask only when a wrong guess is expensive (a long render, a price, a name, a face
 | سوي مثل هذا · أريد نفس الستايل | 8 | style report, then the user's own content |
 | فرغلي الكلام · اكتبلي شنو يكول | 9 | text + SRT |
 | هذا صوتي، سويله فيديو | 10 | transcript + beats |
+| شخصية · كاركتر · روبوت يحچي · مقدّم 3D | 11 | the robot in the card's colours, or the user's own character? then the storyboard |
 | الصوت بيه ضوضاء · مكتوم | 12 | voice chain, before/after |
 | انطيني أفكار · هوكات عن… | 13 | 10 hooks, top 3 marked |
 | شنو أكول كدام الكاميرا؟ · سكربت | 14 | script + filming brief |
@@ -38,6 +39,8 @@ Ask only when a wrong guess is expensive (a long render, a price, a name, a face
 | إعلان قصير لمنتجي | 28 | brief + ending options |
 | شوف أرقامي · ليش المشاهدات نزلت | 30 | likely drop point + one change |
 | خريطة · مدينة · تلفون يلف · ثري دي | 31 | engine choice + beats |
+| جل · هلام · مورف · شغل قوي · مثل بلندر | 31 | `haider-cinema-3d`: object per idea + beat table |
+| وردة من اسمي · مجسم من حروف | 31 | `engine3d/letters/`: ask for the word only |
 | غير ألواني · هويتي · مشروع جديد | 32 | identity page link |
 
 ## 3. Mood words → the change (keep everything else)

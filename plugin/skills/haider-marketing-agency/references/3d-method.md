@@ -1,6 +1,8 @@
 # 3D method: engine3d (real 3D from code, fast to reuse)
 
-Use this for any 3D ask: «ثري دي», «3D», «مجسم», «الكاميرا تغطس بالشاشة», «خريطة 3D», «مسرح», a 3D hook, or recipe 31. It is a method plus a ready engine, not a look: colours, scenes, objects, texts and camera paths change every video. Only the process and the engine files stay the same.
+**Choose first.** Morph, gel, real objects, rooms, sea, «شغل قوي» → the skill `haider-cinema-3d`. A 3D character → the skill `haider-character-3d`. Objects written with one word → `engine3d/letters/`. This engine is for phone, map, city, stage and board, and for every 3D ask when those skills are not there.
+
+Use it for: «الكاميرا تغطس بالشاشة», «خريطة 3D», «مسرح», «مدينة», a phone that turns, a 3D hook, or recipe 31 without the cinema skill. It is a method plus a ready engine, not a look: colours, scenes, objects, texts and camera paths change every video. Only the process and the engine files stay the same.
 
 ## 1. What is in `engine3d/`
 | File | Job |
