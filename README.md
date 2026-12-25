@@ -39,7 +39,7 @@ https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill
 ### ما اشتغلت؟
 
 - **من التلفون وما لقيت زر Add:** ثبّتها من أي حاسبة بنفس حسابك، وتشتغل بعدها بتلفونك.
-- **ما يقبل الرابط:** نزّل [ملف الإضافة](https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill/releases/latest/download/marketing-agency-plugin.zip) وارفعه من **Add** ← **Upload plugin**.
+- **ما يقبل الرابط:** نزّل [ملف الإضافة](https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill/raw/main/marketing-agency-plugin.zip) وارفعه من **Add** ← **Upload plugin**.
 - **كلاود ما يستعملها:** شغّل Code execution من Settings ← Capabilities، وابدي محادثة جديدة.
 
 Claude Code: `/plugin install haider-marketing-agency --marketplace hhaaiiddeerrkuba-max/marketing-agency-skill`
@@ -90,7 +90,7 @@ Claude Code: `/plugin install haider-marketing-agency --marketplace hhaaiiddeerr
 
 ## حدود لازم تعرفها
 
-- رندر الثري دي ياخذ وقت (دقايق للتجربة، وساعة أو أكثر للفيديو الكامل حسب الطول).
+- الثري دي ياخذ وقت. فيديو الشخصية: التجربة دقيقة أو دقيقتين، والكامل تقريباً ٢٠ دقيقة لكل ٣٠ ثانية. الفيلم السينمائي: من ساعة لأربع ساعات.
 - فم الشخصية ينضبط على كلام السكربت. ويا صوت مسجل راجعه بإذنك بالتجربة قبل الرندر الكامل.
 - بناء كاركترك ياخذ ساعات، مرة وحدة. الروبوت يشتغل مباشرة.
 

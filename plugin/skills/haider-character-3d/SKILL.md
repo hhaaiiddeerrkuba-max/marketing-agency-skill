@@ -74,6 +74,7 @@ The check catches: a shoe that slides, turns on the spot, floats or sinks; an ar
 - Tested on two characters (the ready host and one own character), 25 moves, in 1080×1920 and 1080×1350. Other bodies need their own check.
 - The mouth is set by keys in the plan. With a recording: time them from the voice, and look at it together with the sound. This was tried with written speech only, not with a real voice yet.
 - An own character is a long job (hours) and depends on a good sheet: say so before starting. The ready host works at once.
+- Time, measured on two CPU cores without a GPU: a low test of 8 seconds about a minute and a half; full size about .7 s a frame, so 30 seconds of film take a good 20 minutes. Tell the user before starting.
 - 60 frames per second in the file; Instagram may show 30.
 - Report only checks that really ran.
 
