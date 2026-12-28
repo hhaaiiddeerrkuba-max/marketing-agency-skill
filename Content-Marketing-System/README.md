@@ -10,6 +10,10 @@
 /plugin install content-marketing-system --marketplace hhaaiiddeerrkuba-max/marketing-agency-skill
 ```
 
+### نسخة موحدة
+
+[All-in-One/content-marketing-system](All-in-One/content-marketing-system/SKILL.md): كل الأدوار في مهارة واحدة تختار الدور حسب الطلب. ثبّت إما هذه أو المهارات الثماني، لا الاثنين، حتى لا تتنافس على الطلب نفسه.
+
 ## كيف تستعمله
 اكتب طلبك بشكل عادي. لا تحتاج أن تذكر اسم المهارة.
 
@@ -54,4 +58,6 @@
 | [Tests/](Tests/README.md) | خمسة اختبارات كاملة |
 
 ## للتطوير
+بعد أي تعديل شغّل أيضاً `python3 Tools/build_all_in_one.py` لتحديث النسخة الموحدة.
+
 عدّل ملفات المعرفة الأصلية ثم شغّل `python3 Tools/sync_references.py`. ينسخها إلى كل مهارة ويفحص الأقسام والروابط. لا تعدّل `Skills/*/references` مباشرة، عدا `team-roles.md`.
