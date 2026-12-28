@@ -4,7 +4,7 @@ import re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "All-in-One" / "content-marketing-system"
+OUT = ROOT.parent / "content-plugin" / "skills" / "content-marketing-system"
 ROLES = {
     "cm-content-strategist": "strategist", "cm-copywriter": "copywriter",
     "cm-viral-researcher": "viral-researcher", "cm-video-scriptwriter": "scriptwriter",

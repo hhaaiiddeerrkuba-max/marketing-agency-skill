@@ -1,9 +1,0 @@
-{
-  "name": "content-marketing-system",
-  "displayName": "نظام المحتوى والتسويق",
-  "version": "1.0.0",
-  "description": "Eight cooperating marketing skills: strategy, copywriting, viral research, video scripts, psychology, critique, market research and a team lead. نظام كتابة محتوى وتسويق من 8 مهارات متعاونة",
-  "author": { "name": "Haider", "url": "https://www.instagram.com/haiderkubbba/" },
-  "homepage": "https://github.com/hhaaiiddeerrkuba-max/marketing-agency-skill",
-  "skills": "./Skills/"
-}

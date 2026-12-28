@@ -10,8 +10,8 @@
     },
     {
       "name": "content-marketing-system",
-      "source": "./Content-Marketing-System",
-      "description": "Content strategy, copywriting, viral analysis, video scripts, psychology, critique and research skills that work together. نظام محتوى وتسويق من 8 مهارات متعاونة"
+      "source": "./content-plugin",
+      "description": "One content and marketing skill that picks the right specialist for each request. مهارة محتوى وتسويق وحدة: اكتب طلبك وهي تختار الشغل المناسب"
     }
   ]
 }
