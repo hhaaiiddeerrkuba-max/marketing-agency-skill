@@ -7,6 +7,11 @@
       "name": "haider-marketing-agency",
       "source": "./plugin",
       "description": "Marketing and design studio in your own visual identity. وكالة تسويق كاملة بهويتك. بعد التثبيت اكتب: ابدأ وكالة التسويق"
+    },
+    {
+      "name": "content-marketing-system",
+      "source": "./Content-Marketing-System",
+      "description": "Content strategy, copywriting, viral analysis, video scripts, psychology, critique and research skills that work together. نظام محتوى وتسويق من 8 مهارات متعاونة"
     }
   ]
 }
